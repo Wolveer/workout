@@ -146,7 +146,7 @@ ol{list-style:none;margin:0;padding:0}
 </style>
 <section class="band" id="pick-v" data-v="pick" hidden><p id="pkn"></p><h2 id="pkq"></h2><div id="pko"></div><button id="pkb"></button></section>
 <section class="band how" id="work-v" data-v="work"><span class="pic wide" data-s="workday"></span><h2>יום עבודה</h2><div class="days" style="margin:16px 0"></div><h3 id="wkd"></h3><ol id="wkt"></ol><h3>סידור העבודה שלי</h3><p>הזן את 7 הימים הקרובים. זמני הארוחות והאימון יתאימו לכל משמרת, גם ערב ולילה.</p><div id="wke"></div><button id="wkc">העתקת השעות מהיום הראשון לכל ימי העבודה</button><div class="cols">
-<div><span class="pic" data-s="lunch"></span><h3>מה לארוז</h3><p>קופסה עם הצהריים, קופסת ירקות, פרי, הנשנוש של היום, ובימי אימון גם משקה חלבון. המשקה נשאר בקירור עד ששותים אותו.</p></div>
+<div><span class="pic" data-s="lunch"></span><h3>מה לארוז</h3><p>קופסה עם הצהריים, קופסת ירקות, פרי, ארוחת הבוקר או הנשנוש אם אוכלים אותם בעבודה, ובימי אימון גם משקה חלבון. המשקה נשאר בקירור עד ששותים אותו.</p></div>
 <div><span class="pic" data-s="sandwich"></span><h3>אין מיקרוגל?</h3><p>כריך מ־3 פרוסות לחם מלא עם חזה עוף קר או טונה, וירקות בצד.</p></div>
 <div><span class="pic" data-s="pot"></span><h3>מתי לבשל</h3><p>במוצאי שבת לראשון, שני ושלישי. בשלישי בערב לרביעי וחמישי.</p></div>
 <div><span class="pic" data-s="cooler"></span><h3>שמירה על האוכל</h3><p>למקרר תוך שעתיים מהבישול. לעבודה בתיק קירור עם קרחום. אוכל מבושל שהיה בלי קירור יותר משעתיים, זורקים.</p></div>
@@ -267,6 +267,7 @@ let last=0;const tick=n=>{requestAnimationFrame(tick);if(n-last<30)return;last=n
 // ציורי אוכל וציוד
 const Ci=(x,y,r,f,o='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${o}/>`,El=(x,y,a,b,f,o='')=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${o}/>`,Pa=(d,f,o='')=>`<path d="${d}" fill="${f}" ${o}/>`,St=(d,c,w=3)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`,Re=(x,y,w,h,r,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`;
 const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const BG=(a,b,c)=>El(2,36,26,4,'#0003')+Pa('M-24-34H24L21-28C26-10 26 14 21 28L24 34H-24L-21 28C-26 14-26-10-21-28Z',a)+Pa('M-24-34H24L21-28H-21ZM-21 28H21L24 34H-24Z',b)+Re(-23,-22,46,11,0,c);
 const O={
 plate:()=>El(2,5,50,49,'#0003')+Ci(0,0,49,'#fff')+Ci(0,0,37,'#f0eae4'),
 bowl:c=>El(2,4,33,32,'#0003')+Ci(0,0,32,'#fff')+Ci(0,0,26,c||'#fffaf0'),
@@ -300,6 +301,10 @@ hummus:()=>O.bowl('#ecd39a')+St('M-14 2C-12-14 12-16 14 0C15 12-4 14-7 4C-8-4 4-
 pita:()=>El(2,3,24,16,'#0002')+El(0,0,24,16,'#dcab6a')+El(-1,-2,21,13,'#f0cf98')+many(5,i=>Ci(-12+i*6,-5+(i*5)%7,1.8,'#b98247')),
 crisp:()=>Ci(1,2,14,'#0002')+Ci(0,0,14,'#d9a653')+Ci(0,0,11.5,'#f4d592')+many(14,i=>{const q=i*2.4,d=2.7*Math.sqrt(i);return Ci(Math.cos(q)*d,Math.sin(q)*d,2.4,i%2?'#fbe8bd':'#e4b864')})+many(4,i=>Ci(-5+i*4,-4+(i*5)%9,1,'#4a2f1c')),
 rcake:()=>Ci(2,3,20,'#0002')+Ci(0,0,20,'#c9a878')+Ci(0,0,17.5,'#f1e2c4')+many(26,i=>{const q=i*2.4,d=3.2*Math.sqrt(i);return Ci(Math.cos(q)*d,Math.sin(q)*d,2.7,i%3?'#fbf3e0':'#dcc398')}),
+bagm:()=>BG('#efb9c4','#d98b9b','#8f2f55')+at0('crim',-6,8,.9)+at0('crim',9,14,.8),
+bagg:()=>BG('#dfeccb','#a9c987','#4d8b3a')+at0('crig',-6,8,.85)+at0('crig',9,15,.75),
+crim:()=>Ci(1,2,14,'#0002')+Ci(0,0,14,'#a8324c')+Ci(0,0,11,'#cf6579')+many(12,i=>{const q=i*2.4,d=2.9*Math.sqrt(i);return Ci(Math.cos(q)*d,Math.sin(q)*d,2.3,i%2?'#f3cdb8':'#b8405c')}),
+crig:()=>Pa('M1-14L17 14C6 18-6 18-15 14Z','#0002')+Pa('M0-16C4-8 12 4 16 12C6 16-6 16-16 12C-12 4-4-8 0-16Z','#ead9a4')+many(9,i=>Ci(-8+(i*7)%17,2+(i*5)%9,1.6,'#f8eecb'))+Ci(0,-6,2.8,'#7cb342')+Ci(-7,7,2.8,'#7cb342')+Ci(7,6,2.8,'#7cb342'),
 crbag:()=>El(2,36,26,4,'#0003')+Pa('M-24-34H24L21-28C26-10 26 14 21 28L24 34H-24L-21 28C-26 14-26-10-21-28Z','#f3e4cc')+Pa('M-24-34H24L21-28H-21ZM-21 28H21L24 34H-24Z','#cdb48c')+Re(-23,-22,46,11,0,'#6f8f4a')+at0('crisp',-5,8,.95)+at0('crisp',10,14,.8),
 shake:()=>El(2,33,20,4,'#0003')+Pa('M-17-30H17L12 32H-12Z','#ffffffcc')+Pa('M-15.5-17H15.5L11.5 29H-11.5Z','#c98a5d')+El(0,-17,15.5,3.5,'#e6b48d')+St('M4-18L13-44','#d8372b',4),
 banana:()=>Pa('M-24-9C-18 12 8 18 25-2C27-5 23-8 20-6C6 4-10 1-18-12C-20-15-25-13-24-9Z','#f8cf31')+St('M-20-6C-12 9 8 11 22-3','#d9a514',1.8)+Ci(-21.5,-12,2.6,'#6b4a1b'),
@@ -347,7 +352,7 @@ chk:[G2,['plate',100,56,1.05],['chicken',82,44,1.05],['rice',122,48,.95],['salad
 trk:[B2,['plate',100,56,1.05],['patty',78,42],['patty',98,34],['patty',88,60],['potato',124,46],['potato',132,62],['potato',116,60],['salad',98,82,.7]],
 sal:[G2,['plate',100,56,1.05],['salmon',90,42,1.05],['potato',122,62],['potato',108,74],['potato',130,46],['salad',80,72,.75],['lemon',44,22,1.1]],
 shake:[Y,['bottle',74,58,1.25],['banana',136,58,1.3]],
-crb:[Y,['rcake',44,46,1.15],['rcake',74,68,1.15],['curd',126,56,1.1],['apple',174,72,.95]],crt1:[B2,['rcake',36,42,1.05],['rcake',62,70,1.05],['curd',108,44,.95],['tuna',160,38,.72],['cuke',152,88,.7],['tomato',112,92,.6]],cre2:[G2,['rcake',36,42,1.05],['rcake',62,70,1.05],['curd',108,44,.95],['egg',150,36,1.2],['egg',176,46,1.2],['cuke',152,88,.7],['tomato',112,92,.6]],
+crb:[Y,['bagm',42,56,1.15],['crim',82,82,.95],['curd',126,56,1.1],['apple',174,72,.95]],crt1:[B2,['bagm',38,56,1.1],['crim',74,86,.85],['curd',108,44,.95],['tuna',160,38,.72],['cuke',152,88,.7],['tomato',112,92,.6]],cre2:[G2,['bagm',38,56,1.1],['crim',74,86,.85],['curd',108,44,.95],['egg',150,36,1.2],['egg',176,46,1.2],['cuke',152,88,.7],['tomato',112,92,.6]],
 fru:[R2,['apple',76,56,1.7],['nuts',138,60,1.35]],
 crisp:[B2,['crbag',58,56,1.2],['crisp',112,40,1.15],['crisp',122,76,1.05],['yog',164,58,1.15]],bchoc:[Y,['bchoc',74,58,1.25],['banana',136,58,1.3]],bvan:[G2,['bvan',74,58,1.25],['banana',136,58,1.3]],bcar:[B2,['bcar',74,58,1.25],['banana',136,58,1.3]],hshake:[Y,['shake',74,62,1.1],['banana',136,58,1.3]],
 san:[Y,['sandwich',76,60,1.15],['curd',152,56,1.05]],quick:[R2,['yog',56,56,1.35],['banana',112,44],['bread',164,58,1.1],['nuts',116,84,.7]],beef:[G2,['plate',100,56,1.05],['steak',82,42],['rice',122,50,.95],['salad',98,78,.9]],past:[B2,['plate',100,56,1.1],['pasta',100,56,1.45]],shaw:[Y,['wrap',100,56,1.05]],tofu:[R2,['plate',100,56,1.05],['tofu',84,42,1.05],['rice',122,52,.95],['salad',98,78,.9]],
@@ -367,7 +372,7 @@ const MS={chk:['chicken',1],prg:['prg',1],stk:['steak',1],trk:['pats',.95],sal:[
 const scOf=k=>{if(SC[k])return SC[k];if(isC(k)){const m=k.slice(0,3),z=k.slice(4),bg={chk:G2,prg:Y,stk:G2,trk:B2,sal:G2,tun:Y,tof:R2}[m];
 if(k==='trk+pas')return SC.past;if(z==='bre')return [bg,['plate',82,56,1.05],[MS[m][0],82,40,MS[m][1]],['salad',82,74,.95],['bread',158,52,1.05,8]];
 return [bg,['plate',100,56,1.05],[MS[m][0],80,42,MS[m][1]],[SS[z],123,48,.95],['salad',98,78,.9]]}
-const c=crP(k);if(c){const p=c.t==='r'||c.t==='t',b=p?[['rcake',50,50,1.15],['rcake',84,66,1.15]]:[['crbag',56,56,1.2],['crisp',104,78,1]];return [B2,...b,...(c.w==='cot'?[['curd',148,54,1.15]]:c.w==='yog'?[['yog',150,56,1.4]]:[['rcake',124,48,1.15]]),...(c.a?[['apple',182,88,.62]]:[])]}return SC.eggs};
+const c=crP(k);if(c){const p=c.t==='r'||c.t==='t',b=p?[['rcake',50,50,1.15],['rcake',84,66,1.15]]:({m:[['bagm',54,56,1.2],['crim',102,76,1.05]],g:[['bagg',54,56,1.2],['crig',102,76,1.05]]}[c.t]||[['crbag',54,56,1.2],['crisp',102,76,1.05]]);return [B2,...b,...(c.w==='cot'||c.w==='cof'?[['curd',148,54,1.15]]:c.w==='yog'?[['yog',150,56,1.4]]:[['rcake',124,48,1.15]]),...(c.a?[['apple',182,88,.62]]:[])]}return SC.eggs};
 const scene=k=>{const [b,...a]=scOf(k);return `<svg viewBox="0 0 200 112" aria-hidden="true"><rect width="200" height="112" fill="${b}"/>${a.map(q=>at0(...q)).join('')}</svg>`};
 // ===== אוכל: ערכים ליחידה [קלוריות, חלבון, שם, יחידה] =====
 const NU={egg:[72,6.3,'ביצים','u'],cot:[.97,.11,'קוטג׳ 5%','g'],yog:[130,20,'יוגורט 20 גרם חלבון, למשל <bdi dir="ltr">Danone PRO</bdi>','c'],yel:[3.5,.28,'גבינה צהובה','g'],mil:[.6,.032,'חלב','m'],
@@ -376,7 +381,7 @@ chk:[1.15,.225,'חזה עוף','g'],prg:[1.45,.19,'פרגית','g'],stk:[1.5,.21
 ban:[105,1.3,'בננות','u'],app:[90,.4,'תפוחים','u'],alm:[5.9,.21,'שקדים','g'],veg:[.25,.01,'ירקות לסלט ולבישול','g'],oil:[120,0,'שמן זית','o'],tah:[6.3,.2,'טחינה גולמית','g'],tom:[.4,.013,'רוטב עגבניות','g'],
 pcf:[135,25,'משקה חלבון קפה, 25 גרם','b'],pch:[140,25,'משקה חלבון שוקולד, 25 גרם','b'],pva:[228,25,'משקה חלבון וניל, 25 גרם','b'],pca:[192,40,'משקה חלבון קרמל מלוח, 40 גרם','b'],why:[120,24,'אבקת חלבון','p'],
 piz:[280,11,'משולשי פיצה','u'],hum:[2.4,.08,'חומוס','g'],pit:[260,9,'פיתות','u'],shw:[2.1,.21,'',''],
-crr:[3.8,.08,'פריכיות אורז מלא, בלי מלח','g'],crt:[3.8,.08,'פריכיות תירס','g'],crm:[4.3,.07,'מיני פריכיות סלק ובטטה','g'],crs:[4.6,.1,'פריכיות דגנים מתובלות','g'],crc:[4.6,.08,'פריכיות דגנים קינמון','g']};
+crr:[3.8,.08,'פריכיות אורז מלא, בלי מלח','g'],crt:[3.8,.08,'פריכיות תירס','g'],crm:[4.3,.07,'מיני פריכיות סלק ובטטה','g'],crs:[4.33,.108,'פריכיות דגנים בתיבול עדין','g'],crg:[4.17,.055,'פריכיות תפוח אדמה ואפונה','g'],crc:[4.39,.073,'פריכיות דגנים קינמון','g']};
 // מנות קבועות: שם, [הסבר לו, לה], [מצרכים לו, לה], הערה
 const SV='לסלט';
 const FX={
@@ -396,25 +401,26 @@ fru:{n:'תפוח ושקדים',t:['תפוח וחופן שקדים (30 גרם).',
 cotc:{n:'קוטג׳ וירקות',t:['חצי גביע קוטג׳ (125 גרם) עם מלפפון ועגבנייה.','חצי גביע קוטג׳ (125 גרם) עם מלפפון ועגבנייה.'],i:[{cot:125,veg:200},{cot:125,veg:200}]}};
 for(const [k,p,n,l] of [['shake','pcf','משקה חלבון קפה ובננה','בטעם קפה (350 מ״ל, 25 גרם חלבון, בלי תוספת סוכר)'],['bchoc','pch','משקה חלבון שוקולד ובננה','בטעם שוקולד (25 גרם חלבון)'],['bvan','pva','משקה חלבון וניל ובננה','בטעם וניל (25 גרם חלבון)'],['bcar','pca','משקה חלבון קרמל מלוח ובננה','בטעם קרמל מלוח (350 מ״ל, 40 גרם חלבון)']]){const t='בקבוק משקה חלבון '+l+' ובננה, כשעה לפני האימון.';FX[k]={n,t:[t,t],i:[{[p]:1,ban:1},{[p]:1,ban:1}]}}
 FX.shake.a=['בלי קפאין: אותו משקה בטעם שוקולד או וניל.','בלי קפאין: אותו משקה בטעם שוקולד או וניל.'];
-const CL='לעבודה: קוטג׳ במקרר או בתיק קירור, ומורחים רק לפני האוכל.';
-FX.crb={n:'פריכיות, קוטג׳ ותפוח',t:['3 פריכיות אורז מלא (בערך 30 גרם), גביע קוטג׳ 5% (250 גרם) ותפוח.','3 פריכיות אורז מלא (בערך 30 גרם), רוב גביע קוטג׳ 5% (200 גרם) ותפוח.'],i:[{crr:30,cot:250,app:1},{crr:30,cot:200,app:1}],a:[CL,CL]};
-FX.crt1={n:'פריכיות, קוטג׳ וטונה',t:['4 פריכיות אורז מלא (בערך 40 גרם), גביע קוטג׳ 5% (250 גרם), קופסת טונה במים וירקות חתוכים.','3 פריכיות אורז מלא (בערך 30 גרם), חצי גביע קוטג׳ 5% (125 גרם), קופסת טונה במים וירקות חתוכים.'],i:[{crr:40,cot:250,tun:1,veg:250},{crr:30,cot:125,tun:1,veg:250}],a:[CL,CL]};
-FX.cre2={n:'פריכיות, קוטג׳ וביצים',t:['4 פריכיות אורז מלא (בערך 40 גרם), גביע קוטג׳ 5% (250 גרם), 2 ביצים קשות וירקות חתוכים.','3 פריכיות אורז מלא (בערך 30 גרם), רוב גביע קוטג׳ 5% (200 גרם), 2 ביצים קשות וירקות חתוכים.'],i:[{crr:40,cot:250,egg:2,veg:250},{crr:30,cot:200,egg:2,veg:250}],a:[CL,CL]};
+const CL='לעבודה: קוטג׳ במקרר או בתיק קירור, וטובלים או מורחים רק לפני האוכל.';
+FX.crb={n:'פריכיות, קוטג׳ ותפוח',t:['שקית פריכיות של 30 גרם, גביע קוטג׳ 5% (250 גרם) ותפוח.','שקית פריכיות של 30 גרם, רוב גביע קוטג׳ 5% (200 גרם) ותפוח.'],i:[{crm:30,cot:250,app:1},{crm:30,cot:200,app:1}],a:[CL,CL]};
+FX.crt1={n:'פריכיות, קוטג׳ וטונה',t:['שקית פריכיות של 30 גרם, גביע קוטג׳ 5% (250 גרם), קופסת טונה במים וירקות חתוכים.','שקית פריכיות של 30 גרם, חצי גביע קוטג׳ 5% (125 גרם), קופסת טונה במים וירקות חתוכים.'],i:[{crm:30,cot:250,tun:1,veg:250},{crm:30,cot:125,tun:1,veg:250}],a:[CL,CL]};
+FX.cre2={n:'פריכיות, קוטג׳ וביצים',t:['שקית פריכיות של 30 גרם, גביע קוטג׳ 5% (250 גרם), 2 ביצים קשות וירקות חתוכים.','שקית פריכיות של 30 גרם, רוב גביע קוטג׳ 5% (200 גרם), 2 ביצים קשות וירקות חתוכים.'],i:[{crm:30,cot:250,egg:2,veg:250},{crm:30,cot:200,egg:2,veg:250}],a:[CL,CL]};
 FX.hshake={n:'שייק ביתי מאבקה',t:['מנת אבקת חלבון, כוס חלב ובננה, כשעה לפני האימון.','מנת אבקת חלבון, כוס חלב ובננה, כשעה לפני האימון.'],i:[{why:1,mil:250,ban:1},{why:1,mil:250,ban:1}]};
 // עיקרית ותוספת: [שם, כמות לו, לה]
 const MA={chk:['חזה עוף',200,150],prg:['פרגית',200,150],stk:['סטייק',200,150],trk:['קציצות הודו',200,150],sal:['סלמון',200,150],tun:['טונה',2,1],tof:['טופו',250,200]};
 const SI={ric:['אורז',130,80],pot:['תפוחי אדמה',400,250],bat:['בטטה',400,250],pas:['פסטה',130,80],cou:['קוסקוס',130,80],bul:['בורגול',130,80],bre:['לחם מלא',4,3],veg:['רק ירקות',0,0]};
 const DRY=['ric','pas','cou','bul'];
 // פריכיות: [שם, משקל שקית רגיל, גרם ליחידה]
-const CR={r:['פריכיות אורז מלא',100,9],t:['פריכיות תירס',100,9],m:['מיני פריכיות סלק ובטטה',30,1.3],s:['פריכיות דגנים מתובלות',60,1.3],c:['פריכיות דגנים קינמון',60,1.3]},CW={cot:'קוטג׳',yog:'יוגורט חלבון',non:'לבד'};
-const isC=k=>/^[a-z]{3}\+[a-z]{3}$/.test(k)&&!!MA[k.slice(0,3)]&&!!SI[k.slice(4)],crP=k=>{const m=/^cr([rtmsc])(\d{2,3})\+(cot|yog|non)(\+a)?$/.exec(k||'');return m&&+m[2]>=10?{t:m[1],bag:+m[2],w:m[3],a:!!m[4]}:null};
+const CR={m:['מיני פריכיות סלק ובטטה',30,1.3],s:['פריכיות דגנים בתיבול עדין',60,1.3],g:['פריכיות תפוח אדמה ואפונה',30,4.2],c:['פריכיות דגנים קינמון',60,1.3],r:['פריכיות אורז מלא',100,9],t:['פריכיות תירס',100,9]},CW={cof:'קוטג׳',cot:'קוטג׳',yog:'יוגורט חלבון',non:'לבד'};
+const isC=k=>/^[a-z]{3}\+[a-z]{3}$/.test(k)&&!!MA[k.slice(0,3)]&&!!SI[k.slice(4)],crP=k=>{const m=/^cr([rtmscg])(\d{2,3})\+(cot|cof|yog|non)(\+a)?$/.exec(k||'');return m&&+m[2]>=10?{t:m[1],bag:+m[2],w:m[3],a:!!m[4]}:null};
+FX.none={n:'',t:['',''],i:[{},{}]};
 const OLD={beef:'stk+ric',tofu:'tof+ric',past:'trk+pas',chk:'chk+ric',trk:'trk+pot',sal:'sal+pot',crisp:'crs60+yog'};
-const PK={'בוקר':['eggs','oat','shk','san','quick','crb'],'צהריים':['crt1','cre2','shaw'],'סביב האימון':['shake','bchoc','bvan','bcar','hshake'],'ביניים':['fru','cotc'],'ערב':['tuna','cot','lent','toast','pizza','hum','shaw']};
-const okK=(l,k)=>PK[l].includes(k)||(l==='צהריים'||l==='ערב')&&isC(k)||l==='ביניים'&&!!crP(k);
+const PK={'בוקר':['eggs','oat','shk','san','quick'],'צהריים':['crt1','cre2','shaw'],'סביב האימון':['shake','bchoc','bvan','bcar','hshake'],'ביניים':['fru','cotc'],'ערב':['tuna','cot','lent','toast','pizza','hum','shaw']};
+const okK=(l,k)=>PK[l].includes(k)||(l==='צהריים'||l==='ערב')&&isC(k)||(l==='ביניים'||l==='בוקר')&&!!crP(k);
 const LB=[['בוקר','צהריים','סביב האימון','ערב','ביניים'],['בוקר','צהריים','ביניים','ערב']],SL=d=>LB[[0,2,4].includes(d)?0:1];
-const ORD=d=>LB[0]===SL(d)?[0,1,4,2,3]:[0,1,2,3];
-const cb=w=>w?'crr100+yog':'crr100+cot+a';
-const BM=w=>[['eggs','chk+ric','shake','tuna',w?'fru':cb(0)],['oat','chk+ric',cb(w),'cot'],['eggs','trk+pot','shake','lent',w?'fru':cb(0)],['oat','trk+pot',cb(w),'tuna'],['eggs','chk+ric','shake','cot',w?'fru':cb(0)],['oat','sal+pot','fru','chk+ric'],['shk','chk+ric','fru','lent']];
+const ORD=d=>(LB[0]===SL(d)?[0,1,4,2,3]:[0,1,2,3]).filter(i=>BM(who)[d][i]!=='none');
+const cb=n=>['crm30','crs60','crg30'][n]+'+cof+a';
+const BM=()=>[[cb(0),'chk+ric','shake','cot','none'],[cb(1),'chk+ric','none','tuna'],[cb(2),'trk+pot','shake','lent','none'],[cb(0),'trk+pot','none','cot'],[cb(1),'chk+ric','shake','tuna','none'],['oat','sal+pot','none','chk+ric'],['shk','chk+ric','none','lent']];
 const r10=x=>Math.round(x/10)*10,FR=[[1,'שקית שלמה'],[.75,'שלושה רבעים משקית'],[.67,'שני שלישים משקית'],[.5,'חצי שקית'],[.33,'שליש שקית'],[.25,'רבע שקית'],[.2,'חמישית שקית']];
 const crQ=c=>{const g=c.bag<=35?c.bag:30,f=g/c.bag,u=Math.round(g/CR[c.t][2]);return {g,u,s:FR.reduce((a,b)=>Math.abs(b[0]-f)<Math.abs(a[0]-f)?b:a)[1]}};
 const fn=k=>{if(isC(k)){const s=k.slice(4),m=MA[k.slice(0,3)][0];return s==='veg'?m+' וירקות':k==='trk+pas'?'פסטה עם רוטב הודו':m+' עם '+SI[s][0]}const c=crP(k);if(c)return CR[c.t][0]+(c.w==='non'?'':(c.a?', ':' ו')+CW[c.w])+(c.a?' ותפוח':'');return FX[k].n};
@@ -422,7 +428,7 @@ const fn=k=>{if(isC(k)){const s=k.slice(4),m=MA[k.slice(0,3)][0];return s==='veg
 const dish=(k,w,mf=1,sf=1)=>{let t,i,a='',x;const c=crP(k);
 if(isC(k)){const m=k.slice(0,3),s=k.slice(4),gm=m==='tun'?MA[m][1+w]:r10(MA[m][1+w]*mf),b=SI[s][1+w],gs=s==='bre'?Math.max(1,Math.round(b*sf)):r10(b*sf);i={veg:s==='veg'?400:250,oil:1};i[m]=gm;if(gs)i[s]=(i[s]||0)+gs;if(k==='trk+pas'){i.tom=150;}
 t=(m==='tun'?(gm>1?gm+' קופסאות טונה במים':'קופסת טונה במים'):gm+' גרם '+{chk:'חזה עוף',prg:'פרגית',stk:'סינטה או בקר רזה',trk:k==='trk+pas'?'הודו טחון ברוטב עגבניות':'הודו טחון בקציצות',sal:'סלמון בתנור',tof:'טופו מוקפץ'}[m])+(s==='veg'?', הרבה ירקות':s==='bre'?', '+(gs>1?gs+' פרוסות':'פרוסת')+' לחם מלא וירקות':', '+gs+' גרם '+SI[s][0]+(DRY.includes(s)?(s==='pas'?' יבשה':' יבש'):'')+' וירקות')+' עם כף שמן זית.';if(m!=='tun'&&m!=='tof')a='המשקל הוא לפני בישול.'}
-else if(c){const q=crQ(c);i={['cr'+c.t]:q.g};if(c.w!=='non')i[c.w]=c.w==='cot'?125:1;if(c.a)i.app=1;t=(q.u<=6?q.u+' יחידות':q.s)+' '+CR[c.t][0]+' ('+(q.u<=6?'בערך ':'')+q.g+' גרם'+(q.u<=6?', '+q.s:'')+')'+(c.w==='cot'?(c.a?', ':' ו')+'חצי גביע קוטג׳ 5% (125 גרם)':c.w==='yog'?(c.a?', ':' ו')+'גביע יוגורט חלבון':'')+(c.a?' ותפוח':'')+'.';if(c.w!=='non')a='לעבודה: קופסה או שקית לפריכיות, וה'+CW[c.w]+' בתיק קירור.'}
+else if(c){const q=crQ(c);i={['cr'+c.t]:q.g};if(c.w!=='non')i[c.w==='cof'?'cot':c.w]=c.w==='cof'?250:c.w==='cot'?125:1;if(c.a)i.app=1;t=(q.u<=6?q.u+' יחידות':q.s)+' '+CR[c.t][0]+' ('+(q.u<=6?'בערך ':'')+q.g+' גרם'+(q.u<=6?', '+q.s:'')+')'+(c.w==='cot'?(c.a?', ':' ו')+'חצי גביע קוטג׳ 5% (125 גרם)':c.w==='cof'?(c.a?', ':' ו')+'גביע קוטג׳ 5% (250 גרם)':c.w==='yog'?(c.a?', ':' ו')+'גביע יוגורט חלבון':'')+(c.a?' ותפוח':'')+'.';if(c.w!=='non')a=(c.bag<=35?'לעבודה: ה':'לעבודה: קופסה או שקית לפריכיות, וה')+CW[c.w]+' בתיק קירור.'}
 else{t=FX[k].t[w];i=FX[k].i[w];a=(FX[k].a||[])[w]||'';x=(FX[k].x||[])[w]}
 let kc=0,p=0;if(x)[kc,p]=x;else for(const z in i){kc+=NU[z][0]*i[z];p+=NU[z][1]*i[z]}return {k,t,i,a,p,kc}};
 const isoD=t=>t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
@@ -437,7 +443,7 @@ const keepR=()=>jset(RK,{room,pend});
 const put=(p,v)=>{setP(p,v);if(pair)pend[p]=v;keepR();if(pair)later()};
 const ovs=(w,d)=>(room.eat[WN[w]]||{})[d]||{};
 // היום המלא של אדם אחד, כולל איזון כמויות מול התפריט הרגיל
-const dayOf=(w,d)=>{const o=ovs(w,dk(d)),base=BM(w)[d],L=SL(d),ks=base.map((b,i)=>{const k=o['i'+i];return typeof k==='string'&&okK(L[i],k)?k:b}),sw=ks.map((k,i)=>k!==base[i]);
+const dayOf=(w,d)=>{const o=ovs(w,dk(d)),base=BM(w)[d],L=SL(d),ks=base.map((b,i)=>{const k=o['i'+i];return b!=='none'&&typeof k==='string'&&okK(L[i],k)?k:b}),sw=ks.map((k,i)=>k!==base[i]);
 const sum=(a,f)=>a.reduce((s,m)=>s+m[f],0),B=base.map(k=>dish(k,w)),M=ks.map(k=>dish(k,w)),f=ks.map(()=>[1,1]),notes=[];
 const sm=o.sm==='1';if(sm)ks.forEach((k,i)=>{if(isC(k)){f[i]=[.85,.5];M[i]=dish(k,w,...f[i])}});else if(sw.some(Boolean)&&o.nb!=='1'){const idx=ks.map((k,i)=>i).filter(i=>isC(ks[i])).sort((a,b)=>sw[a]-sw[b]);const re=i=>M[i]=dish(ks[i],w,...f[i]);
 for(const i of idx){const m=ks[i].slice(0,3),dl=sum(B,'p')-sum(M,'p');if(m==='tun'||Math.abs(dl)<8)continue;const g=MA[m][1+w];f[i][0]=Math.min(1.4,Math.max(.6,1+dl/(g*NU[m][1])));re(i)}
@@ -446,11 +452,11 @@ for(const i of idx){const m=ks[i].slice(0,3),s=ks[i].slice(4),a=dish(ks[i],w).i,
 return M.map((m,i)=>({...m,l:L[i],g:Math.round(m.p),alt:m.a,sw:sw[i],adj:sm&&isC(ks[i])||notes.some(n=>n[0]===i)})).reduce((r,m)=>(r.m.push(m),r),{m:[],notes,nb:o.nb==='1',sm,any:sw.some(Boolean)})};
 const meals=()=>dayOf(who,day).m;
 // רשימת קניות: סכום המצרכים של 7 הימים הקרובים
-const GR=[['חלבון','prot',['chk','prg','stk','trk','sal','tun','tof','egg','len']],['מקרר','cold',['pcf','pch','pva','pca','cot','yog','yel','mil','hum']],['ירקות ופירות','veg',['veg','pot','bat','ban','app','*lem']],['מזווה','dry',['bre','pit','crr','crt','crm','crs','crc','ric','pas','cou','bul','oat','alm','tah','tom','oil','why','piz','*spi']],['לא חובה','extra',['*cre']]];
+const GR=[['חלבון','prot',['chk','prg','stk','trk','sal','tun','tof','egg','len']],['מקרר','cold',['pcf','pch','pva','pca','cot','yog','yel','mil','hum']],['ירקות ופירות','veg',['veg','pot','bat','ban','app','*lem']],['מזווה','dry',['bre','pit','crr','crt','crm','crs','crg','crc','ric','pas','cou','bul','oat','alm','tah','tom','oil','why','piz','*spi']],['לא חובה','extra',['*cre']]];
 const cnt=(n,a,b,c)=>n===1?a+' '+c:n+' '+b;
 const qty=(k,q)=>{const u=NU[k][3];if(u==='u')return String(Math.ceil(q));if(u==='c')return cnt(q,'גביע','גביעים','אחד');if(u==='b')return cnt(q,'בקבוק','בקבוקים','אחד');if(u==='t')return cnt(q,'קופסה','קופסאות','אחת');if(u==='p')return cnt(q,'מנה','מנות','אחת');if(u==='s')return q+' פרוסות';if(u==='o')return Math.ceil(q*1.4)*10+' מ״ל';
 if(k==='cot')return cnt(Math.ceil(q/250),'גביע','גביעים','אחד')+' של 250 גרם';if(k==='veg')return 'בערך '+Math.round(q/500)/2+' ק״ג';const un=u==='m'?['מ״ל','ליטר']:['גרם','ק״ג'];return q>=1000?Math.round(q/50)/20+' '+un[1]:q+' '+un[0]};
-const need=ws=>{const s={},bags={};for(const w of ws)for(let d=0;d<7;d++)for(const m of dayOf(w,d).m){for(const z in m.i)s[z]=(s[z]||0)+m.i[z];const c=crP(m.k);if(c){const q='cr'+c.t;(bags[q]=bags[q]||{})[c.bag]=(bags[q][c.bag]||0)+crQ(c).g}else if(m.i.crr){bags.crr=bags.crr||{};bags.crr[100]=(bags.crr[100]||0)+m.i.crr}}return {s,bags}};
+const need=ws=>{const s={},bags={};for(const w of ws)for(let d=0;d<7;d++)for(const m of dayOf(w,d).m){for(const z in m.i)s[z]=(s[z]||0)+m.i[z];const c=crP(m.k);if(c){const q='cr'+c.t;(bags[q]=bags[q]||{})[c.bag]=(bags[q][c.bag]||0)+crQ(c).g}else if(m.i.crm){bags.crm=bags.crm||{};bags.crm[30]=(bags.crm[30]||0)+m.i.crm}}return {s,bags}};
 // תרגיל: שרירים, [שם בחדר כושר, הסבר], [שם בבית, הסבר], יחידה
 const E={
 press:[['chest','tri','sh'],['לחיצת חזה במכונה','כוון את הכיסא כך שהידיות בגובה אמצע החזה. דחוף קדימה בנשיפה וחזור לאט.'],['לחיצת חזה על ספסל משופע','כוון את המשענת לחצי שכיבה. החזק את המשקולות לרוחב, כפות הידיים פונות קדימה. דחוף את המשקולות מצידי החזה למעלה, עד ידיים כמעט ישרות, והורד לאט.','4.5 ק״ג בכל יד']],
@@ -507,7 +513,7 @@ if(!org.has(n)){if(!who)continue;org.set(n,n.data)}let t=org.get(n);if(who){for(
 const drawBuy=()=>{seg('two',['רק לי','לשנינו'],st.two?1:0);const {s,bags}=need(st.two?[0,1]:[who]),tick=(k,n,q)=>`<label><input type="checkbox" id="b-${k}" data-b="${k}" ${room.buy[k]?'checked':''}><span>${n}</span><b>${q}</b></label>`;
 const FXD={'*lem':['לימון, שום ובצל','לפי הטעם'],'*spi':['תבלינים','לפי הטעם'],'*cre':['קריאטין מונוהידרט',st.two?'3 עד 5 גרם ביום לכל אחד':'3 עד 5 גרם ביום']};
 $('buy').innerHTML=GR.map(([t,p,ks])=>{const L=ks.map(k=>{if(k[0]==='*')return tick(k.slice(1),...FXD[k]);if(!s[k])return '';if(bags[k])return tick(k,NU[k][2],Object.entries(bags[k]).map(([g,q])=>cnt(Math.ceil(q/g),'שקית','שקיות','אחת')+' של '+g+' גרם').join(', '));return tick(k,NU[k][2],qty(k,s[k]))}).join('');return L?`<div><span class="pic">${scene(p)}</span><h3>${t}</h3>${L}</div>`:''}).join('');gend()};
-const draw=()=>{const d=D[day],g=(who?SW:ST)[st.stage],dy=dayOf(who,day),mn=dy.m,P=mn.reduce((a,m)=>a+m.g,0),lowP=who?105:140;
+const draw=()=>{const d=D[day],g=(who?SW:ST)[st.stage],dy=dayOf(who,day),mn=dy.m,P=mn.reduce((a,m)=>a+m.g,0),lowP=who?105:130;
 $('ft').textContent='מה אוכלים ב'+(day===6?'שבת':'יום '+FULL[day]);
 $('fs').textContent=`בערך ${P} גרם חלבון ביום.`+(P<lowP?` כדי להגיע ל־${lowP}, הוסף גביע יוגורט חלבון או קופסת טונה.`:' הכמות מתאימה ליום הזה.');
 $('smb').setAttribute('aria-pressed',dy.sm);$('balb').hidden=dy.sm;$('bal').hidden=!dy.sm&&(!dy.any||!dy.notes.length&&!dy.nb);$('balt').innerHTML=dy.sm?'<b>יום עם תיאבון קטן.</b> הקטנתי את המנות העיקריות והתוספות. התחל כל ארוחה בחלבון, אכול לאט, קח חצי מהלחם ועצור כשאתה שבע. קשה לסיים? יוגורט או משקה חלבון בין הארוחות. אל תוותר על שתייה.':dy.nb?'<b>האיזון כבוי ליום הזה.</b> הכמויות הן הרגילות.':'<b>איזנתי את היום לפי מה שבחרת:</b><br>'+dy.notes.map(n=>`${n[1]}: ${n[4]==='גרם'?`${n[2]} גרם, עכשיו ${n[3]} גרם`:`${n[2]} פרוסות, עכשיו ${n[3]}`}`).join('<br>');$('balb').textContent=dy.nb?'הפעלת איזון':'ביטול האיזון';
@@ -568,7 +574,7 @@ const tile=k=>`<button data-k="${k}" aria-pressed="${k===m.k}"><span class="pic"
 const ready=(isC(base)||crP(base)?[base]:[]).concat(PK[L].includes(base)?[base]:[],PK[L].filter(k=>k!==base));
 h+=`<div class="opts">${ready.map(tile).join('')}</div>`;
 if(L==='צהריים'||L==='ערב'){if(!isC(mk))mk=isC(m.k)?m.k:'stk+ric';const a=mk.slice(0,3),b=mk.slice(4),x=dish(mk,who);h+=`<div class="mk"><h3>הרכבת מנה</h3><p>עיקרית</p><div class="chips">${Object.keys(MA).map(k=>chip('m',k,k===a,MA[k][0])).join('')}</div><p>תוספת</p><div class="chips">${Object.keys(SI).map(k=>chip('s',k,k===b,SI[k][0])).join('')}</div><span class="pic">${scene(mk)}</span><p>${x.t}</p><p><b>${Math.round(x.p)} גרם חלבון.</b> הכמות הסופית תאוזן לפי שאר היום.</p><button class="go" data-k="${mk}">בחירת ${fn(mk)}</button></div>`}
-if(L==='ביניים'){cs=cs||crP(m.k)||crP(cb(who));const k=pv(),x=dish(k,who);h+=`<div class="mk"><h3>פריכיות לפי הסוג והשקית שלך</h3><p>סוג</p><div class="chips">${Object.keys(CR).map(t=>chip('t',t,t===cs.t,CR[t][0].replace('פריכיות ',''))).join('')}</div><p>עם מה</p><div class="chips">${Object.keys(CW).map(w=>chip('w',w,w===cs.w,w==='cot'?'קוטג׳ 5%':CW[w])).join('')}</div><p>תפוח ליד?</p><div class="chips">${chip('a','1',cs.a,'עם תפוח')}${chip('a','0',!cs.a,'בלי')}</div><label class="kg" for="bagg">משקל השקית <input id="bagg" inputmode="numeric" maxlength="3" value="${cs.bag}"> גרם</label><span class="pic">${scene(k)}</span><p>${x.t}</p><p><b>${Math.round(x.p)} גרם חלבון, בערך ${Math.round(x.kc/10)*10} קלוריות.</b></p><button class="go" data-k="${k}">בחירה</button></div>`}
+if(L==='ביניים'||L==='בוקר'){cs=cs||crP(m.k)||{...crP(cb(0)),w:L==='בוקר'?'cof':'yog',a:L==='בוקר'};const k=pv(),x=dish(k,who);h+=`<div class="mk"><h3>פריכיות לפי הסוג והשקית שלך</h3><p>סוג</p><div class="chips">${Object.keys(CR).map(t=>chip('t',t,t===cs.t,CR[t][0].replace('פריכיות ',''))).join('')}</div><p>עם מה</p><div class="chips">${Object.keys(CW).map(w=>chip('w',w,w===cs.w,w==='cof'?'גביע קוטג׳ 5%':w==='cot'?'חצי גביע':CW[w])).join('')}</div><p>תפוח ליד?</p><div class="chips">${chip('a','1',cs.a,'עם תפוח')}${chip('a','0',!cs.a,'בלי')}</div><label class="kg" for="bagg">משקל השקית <input id="bagg" inputmode="numeric" maxlength="3" value="${cs.bag}"> גרם</label><span class="pic">${scene(k)}</span><p>${x.t}</p><p><b>${Math.round(x.p)} גרם חלבון, בערך ${Math.round(x.kc/10)*10} קלוריות.</b></p><button class="go" data-k="${k}">בחירה</button></div>`}
 $('pko').innerHTML=h;$('pkb').textContent=at1?'חזרה':'ביטול';gend()};
 const openPick=(a,f)=>{steps=a;at1=0;from=f;mk='';cs=null;if(location.hash==='#pick')go();else location.hash='pick'};
 const leave=()=>{location.hash=from};
@@ -601,7 +607,8 @@ setInterval(()=>{if(!document.hidden)sync()},20000);addEventListener('online',sy
 const hmF=m=>{m=((Math.round(m/5)*5)%1440+1440)%1440;return Math.floor(m/60)+':'+String(m%60).padStart(2,'0')},mt=t=>{const [h,m]=t.split(':');return +h*60+ +m};
 const wkOf=d=>{const k=dk(d),v=st.wk[k]||(st.wkd||{})[d];return v||(who?{on:0,s:'08:00',e:'16:30'}:{on:d<5?1:0,s:'08:00',e:'16:30'})};
 const plan=d=>{const w=wkOf(d),m2=SL(d)===LB[0],x=[2,0,4].includes(d)?'אימון כוח':d===6?'מנוחה':'הליכה';let o;if(!w.on)o={b:540,k:660,l:780,n:960,x:1020,r:1170};else{const s=mt(w.s);let e=mt(w.e);if(e<=s)e+=1440;o=s<660?{b:Math.max(300,s-45),l:s+240,k:s+390,n:m2?Math.min(e,s+510):s+390,x:e+60,r:e+150}:s<1080?{b:Math.max(420,s-330),n:s-270,x:s-210,l:s-90,r:s+270,k:s+120}:{b:780,n:900,x:960,l:1050,r:s+240,k:s+390};o.s=s;o.e=e}
-const m=dayOf(who,d).m,a=[[o.b,'בוקר',fn(m[0].k)],[o.l,'צהריים',fn(m[1].k)],[o.n,m[2].l==='ביניים'?'ביניים':'לפני האימון',fn(m[2].k)],[o.r,'ערב',fn(m[3].k)]];if(m[4])a.push([o.k,'ביניים',fn(m[4].k)]);if(d!==6)a.push([o.x,x,d%2?'':'']);if(w.on)a.push([o.s,'תחילת משמרת',''],[o.e,'סוף משמרת','']);return a.sort((p,q)=>p[0]-q[0])};
+const m=dayOf(who,d).m;if(w.on&&o.s<660&&crP(m[0].k)){o.b=o.s+60;o.l=o.s+300}
+const a=[[o.b,'בוקר',fn(m[0].k)],[o.l,'צהריים',fn(m[1].k)],[o.n,m[2].l==='ביניים'?'ביניים':'לפני האימון',fn(m[2].k)],[o.r,'ערב',fn(m[3].k)]];if(m[4])a.push([o.k,'ביניים',fn(m[4].k)]);if(d!==6)a.push([o.x,x,d%2?'':'']);if(w.on)a.push([o.s,'תחילת משמרת',''],[o.e,'סוף משמרת','']);return a.filter(q=>q[1]&&!(q[2]===''&&(q[1]==='ביניים'||q[1]==='לפני האימון'))).sort((p,q)=>p[0]-q[0])};
 const drawWk=()=>{$('wkd').textContent=(day===6?'שבת':'יום '+FULL[day])+(wkOf(day).on?`, משמרת ${hmF(mt(wkOf(day).s))} עד ${hmF(mt(wkOf(day).e))}`:', בלי עבודה');$('wkt').innerHTML=plan(day).map(([t,n,x])=>`<li><b>${hmF(t)}</b><span><strong>${n}</strong>${x?'<br>'+x:''}</span></li>`).join('');
 const t0=new Date().getDay();$('wke').innerHTML=[...Array(7)].map((_,i)=>(t0+i)%7).map(d=>{const w=wkOf(d);return `<div class="wr"><label><input type="checkbox" id="wo${d}" data-wd="${d}" data-f="on" ${w.on?'checked':''}>${d===6?'שבת':'יום '+FULL[d]} <small>${dk(d).split('-').reverse().slice(0,2).map(Number).join('.')}</small></label><span ${w.on?'':'hidden'}><input type="time" id="ws${d}" data-wd="${d}" data-f="s" value="${w.s}" aria-label="תחילת משמרת"> עד <input type="time" id="we${d}" data-wd="${d}" data-f="e" value="${w.e}" aria-label="סוף משמרת"></span></div>`}).join('');gend()};
 $('wke').addEventListener('change',e=>{const q=e.target,d=+q.dataset.wd,f=q.dataset.f;if(f!=='on'&&!q.value)return drawWk();const w={...wkOf(d),[f]:f==='on'?+q.checked:q.value};st.wk[dk(d)]=w;(st.wkd=st.wkd||{})[d]=w;const t=isoD(new Date());for(const k in st.wk)if(k<t)delete st.wk[k];save();const id=q.id;drawWk();$(id).focus()});
