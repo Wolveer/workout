@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>תוכנית אימונים למתחילים</title>
+<meta name="claude:search" content="Hebrew weekly beginner workout plan by day and body area. A first screen picks one of two people, each with an own plan, body figure and portions. A bottom bar moves between today, workout, menu, shopping and workday views with food illustrations. Pick a day, home or gym, and training stage to see exercises, sets and walking minutes, with a body map lighting up the muscles worked, with looping animations of each exercise and machine, plus a daily high-protein menu, a workday meal timeline, a weekly grocery checklist, supplement notes, first gym session guidance and a rest timer. Running-track red with yellow highlights. Also: gym routine, fitness schedule, training split.">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d1210);--ink:light-dark(#2a100b,#fbeae4);--soft:light-dark(#fbe9e2,#321c17);--track:light-dark(#b93a26,#7f2416);--mute:light-dark(#74483d,#d3a899);--sun:#ffd84d;--hair:#c9793a;--skin:#5c180f;--mus:#87301f}
+:root{--fig:light-dark(#5c180f,#f0b7a4);--far:light-dark(#a8685a,#a8705f);--met:light-dark(#8b8481,#9b918d);--pad:light-dark(#b93a26,#d9583f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Heebo,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Secular One",Heebo,Arial,sans-serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,50px)}h2{font-size:clamp(26px,4vw,36px)}h3{font-size:20px}p{margin:0;max-width:65ch}
+.band{padding:clamp(28px,4vw,56px) max(16px,calc((100vw - 1120px)/2),4vw)}
+button{font:500 16px Heebo,Arial,sans-serif;min-height:44px;border:0;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--track);color:#fff;position:relative}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:22px}
+.days button{background:#0003;color:#fff;border-radius:8px;padding:8px 0;line-height:1.25;font-size:15px}
+.days small{display:block;font-size:13px}
+.days [aria-pressed=true],.seg [aria-pressed=true]{background:var(--sun);color:#2a100b}
+.hero{display:grid;gap:20px;margin-top:24px;align-items:center}
+.figs{display:flex;justify-content:center;gap:4%;background:repeating-linear-gradient(90deg,transparent 0 calc(20% - 2px),#ffffff38 calc(20% - 2px) 20%);border-block:2px solid #ffffff60;padding:14px 0}
+figure{margin:0;width:40%;max-width:210px;text-align:center}figure svg{width:100%;display:block}figcaption{font-weight:500;line-height:1.3;margin-top:6px}
+.sum h2{margin-bottom:8px}.sum p{font-size:17px}
+@media(min-width:680px){.hero{grid-template-columns:1fr 1.15fr;gap:36px}}
+</style>
+<style>
+#who{background:var(--track);color:#fff;min-height:100vh;text-align:center}#who h1{margin:10px 0 24px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:620px;margin:0 auto}
+.pair button{background:#0003;color:#fff;border-radius:16px;padding:18px 8px 16px;font:400 30px/1.1 "Secular One",Arial;border:3px solid #ffffff55}.pair button:hover,.pair button:focus-visible{border-color:var(--sun)}
+.pair svg{display:block;height:min(48vh,360px);margin:0 auto 14px;max-width:100%}
+#pair span{display:block;overflow-wrap:anywhere}.ghost{background:#0003;color:#fff;border-radius:8px;padding:0 18px;margin-top:20px}
+#names{max-width:340px;margin:18px auto 0;text-align:start}#names label{display:block;margin:10px 0 4px}#names input{width:100%;min-height:46px;border:0;border-radius:8px;padding:0 12px;font:16px Heebo,Arial;background:#fff;color:#2a100b}#names .go{width:100%}#names p{font-size:15px;margin-top:10px}
+#swap{background:#0003;color:#fff;border-radius:8px;padding:0 14px;font-size:15px;margin-top:12px}
+</style>
+<section class="band" id="who" data-v="who"><h1>מי באימון היום?</h1><div class="pair" id="pair"></div>
+<button id="ren" class="ghost">שינוי שמות</button>
+<form id="names" hidden><label for="name0">השם שלו</label><input id="name0" maxlength="14" autocomplete="off" placeholder="הוא"><label for="name1">השם שלה</label><input id="name1" maxlength="14" autocomplete="off" placeholder="היא"><button class="go">שמירה</button><p>השמות נשמרים רק במכשיר הזה.</p></form></section>
+<header class="band" data-v="today train" hidden><h1 data-v="today" id="ttl"></h1><button id="swap" data-v="today">החלפת מתאמן</button>
+<div class="days" data-v="train"></div>
+<div class="hero"><div class="sum" aria-live="polite"><h2 id="dt"></h2><p id="dd"></p><a class="go" href="#train" data-v="today">לאימון של היום</a></div><div class="figs" id="figs"></div></div>
+</header>
+<style>
+[hidden]{display:none!important}
+.go{display:inline-block;background:var(--sun);color:#2a100b;border-radius:8px;padding:11px 20px;margin-top:16px;font-weight:700;text-decoration:none}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0 36px}.tiles a{color:inherit;text-decoration:none;font-weight:700;line-height:1.3}.tiles small{display:block;font-size:14px;font-weight:400;color:var(--mute)}
+.pic{display:block;border-radius:12px;overflow:hidden;margin-bottom:8px}.pic svg{display:block;width:100%}
+@media(min-width:760px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#bar{position:fixed;inset:auto 0 0;z-index:5;background:var(--track);display:flex;justify-content:center;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+#bar a{flex:0 1 110px;color:#fff;text-decoration:none;text-align:center;font-size:14px;font-weight:500;line-height:1.2;padding:6px 0;border-radius:10px}
+#bar svg{display:block;width:26px;height:26px;margin:0 auto 2px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#bar [aria-current]{background:var(--sun);color:#2a100b}
+body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px));min-height:100vh}
+</style>
+<section class="band" data-v="today"><h2 id="tf">האוכל של היום</h2><div class="tiles" id="tmeals"></div><h2>עוד בתוכנית</h2><div class="tiles" style="margin-bottom:0">
+<a href="#work"><span class="pic" data-s="lunch"></span>יום עבודה<small>מה לארוז ומתי לאכול</small></a>
+<a href="#shop"><span class="pic" data-s="shopping"></span>רשימת קניות<small>כל מה שצריך לשבוע</small></a>
+<a href="#supp"><span class="pic" data-s="whey"></span>אבקות ותוספים<small>מה שווה לקנות ומה לא</small></a>
+<a href="#tips"><span class="pic" data-s="tips"></span>התקדמות ובטיחות<small>משקלים, חימום ומתי לעצור</small></a></div></section>
+<style>
+.ctl{display:flex;flex-wrap:wrap;gap:14px 28px;margin-bottom:26px}.ctl b{display:block;font-weight:500;margin-bottom:6px}
+.seg{display:inline-flex;background:var(--soft);border-radius:8px;padding:4px;gap:4px}.seg button{background:none;border-radius:6px;padding:0 14px}
+ol{list-style:none;margin:0;padding:0}
+#list{display:grid;gap:0 40px}
+#list li{display:grid;grid-template-columns:76px minmax(0,1fr) 44px;gap:14px;padding:18px 0;border-top:1px solid color-mix(in srgb,var(--ink) 20%,transparent);align-items:start}
+#list svg{width:76px;background:var(--soft);border-radius:8px;padding:4px;display:block}
+#list .m{color:var(--mute);font-size:15px}#list strong{display:block;margin:2px 0 6px;font-size:18px;font-weight:700}
+#list input{appearance:none;width:36px;height:36px;margin:4px;border:2px solid var(--mute);border-radius:50%;cursor:pointer}
+#list input:checked{background:var(--sun) linear-gradient(45deg,transparent 42%,#2a100b 42% 58%,transparent 58%) center/16px 16px no-repeat;border-color:var(--sun)}
+#anim{background:var(--soft);border-radius:8px;padding:0 18px;margin-bottom:14px}
+.mv{grid-column:1/-1;display:flex;gap:10px}#list .mv figure{width:auto;flex:1;max-width:none}#list .mv svg{width:100%;max-height:270px;padding:0}#list .mv figcaption{font-size:15px;margin-top:4px}
+#list a{color:inherit;display:inline-block;padding:8px 0;font-weight:500}
+#first,#firsth,#tread{background:var(--sun);color:#2a100b;border-radius:10px;padding:18px;margin-bottom:22px}#first p,#firsth p,#tread p{margin-top:8px}#cool{border-top:1px solid color-mix(in srgb,var(--ink) 20%,transparent);padding-top:16px}
+.on h3{text-decoration:line-through}
+.rest{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;background:var(--soft);border-radius:10px;padding:14px 18px;margin-top:20px}
+.rest button{background:var(--track);color:#fff;border-radius:8px;padding:0 18px}#clock{font:400 30px "Secular One",Arial;min-width:3em;direction:ltr;text-align:center}
+@media(min-width:860px){#list{grid-template-columns:1fr 1fr}}
+</style>
+<main class="band" data-v="train"><div class="ctl"><div><b>איפה אתה מתאמן?</b><div class="seg" id="place"></div></div><div><b>באיזה שבוע אתה?</b><div class="seg" id="stage"></div></div></div>
+<h2 id="lt" style="margin-bottom:10px"></h2><p id="ln" style="margin-bottom:20px"></p>
+<section id="first" hidden><h3>האימון הראשון שלך בחדר כושר</h3>
+<p><b>לפני:</b> 5 דקות הליכה קלה על המסילון, ואז סט אחד קל מהתרגיל הראשון.</p>
+<p><b>משקל:</b> התחל מהמשקל הנמוך ביותר במכונה. אם 10 חזרות מרגישות קלות מאוד, עלה בדרגה אחת בסט הבא.</p>
+<p><b>מכונות:</b> בקש מהמדריך במקום לכוון איתך את הכיסא והידיות בפעם הראשונה.</p>
+<p><b>התעייפת?</b> ארבעת התרגילים הראשונים מספיקים להיום. בכאב חד עוצרים.</p></section>
+<section id="firsth" hidden><h3>לפני שמתחילים בבית</h3>
+<p><b>חימום:</b> 5 דקות הליכה קלה, ואז סט אחד קל מהתרגיל הראשון.</p>
+<p><b>משקולות:</b> כוון את שני החוגים של כל משקולת לאותו מספר כשהיא יושבת בבסיס. הרם כמה סנטימטרים ובדוק שכל הצלחות נעולות.</p>
+<p><b>ספסל:</b> ודא שהפין של המשענת נעול ושהספסל לא מתנדנד. המשקל שלך יחד עם המשקולות צריך להיות מתחת למגבלה שרשומה עליו.</p>
+<p><b>התעייפת?</b> ארבעת התרגילים הראשונים מספיקים. בכאב חד עוצרים.</p></section>
+<section id="tread" hidden><h3>לפני שעולים על ההליכון</h3>
+<p><b>בטיחות:</b> חבר את התפס האדום לבגד, והשאר שטח פנוי מאחורי ההליכון.</p>
+<p><b>מהירות:</b> עמוד על הפסים בצדדים, הפעל על המהירות הנמוכה ורק אז עלה על המשטח. התחל ב־2 קמ״ש, ואחרי כמה דקות עלה בהדרגה ל־3 עד 4, כל עוד אתה מדבר בנוחות.</p></section>
+<button id="anim"></button>
+<ol id="list"></ol>
+<p id="cool" hidden><b>לסיום:</b> 3 דקות הליכה איטית, עד שהנשימה נרגעת.<span data-w="1"><br><b>רצפת אגן, דקה בישיבה:</b> כווצי כאילו את עוצרת שתן, החזיקי 5 שניות והרפי 5 שניות, 8 פעמים. נשמי כרגיל. אם זה כואב, דלגי ודברי עם פיזיותרפיסטית של רצפת האגן.</span></p>
+<div class="rest" id="rest"><span id="clock">1:30</span><button id="go">התחל מנוחה</button><span>מנוחה של דקה וחצי בין סט לסט</span></div>
+</main>
+<style>
+#meals{display:grid;gap:18px;margin:20px 0}#meals li{background:#fffdf6;border-radius:14px;padding:12px 14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-content:start}
+#meals .pic{grid-column:1/-1;margin:0 -2px 8px}#meals p{grid-column:1/-1}#meals b{font:400 24px/1.1 "Secular One",Arial}#meals small{font:400 14px Heebo,Arial;margin-inline-start:4px}
+.wide{max-width:560px;margin-bottom:18px}#food-v .days{margin:0 0 22px}#food-v .days button{background:#b93a26}#food-v .days [aria-pressed=true]{background:#fffdf6}
+#food-v{background:var(--sun);color:#2a100b;--bg:#2a100b}#food-v p+p{margin-top:8px}
+@media(min-width:760px){#meals{grid-template-columns:1fr 1fr}}
+#buy{display:grid;gap:20px 40px;margin-top:20px}#buy h3{margin-bottom:4px}
+#buy label{display:flex;align-items:center;gap:12px;min-height:44px;border-top:1px solid color-mix(in srgb,var(--ink) 16%,transparent);cursor:pointer}
+#buy input{width:22px;height:22px;flex:none;accent-color:#b93a26}#buy span{flex:1;padding-block:8px;line-height:1.35}#buy b{max-width:45%}#buy .pic{padding:0}#buy label:has(:checked) span{text-decoration:line-through;opacity:.65}
+#clr{background:var(--track);color:#fff;border-radius:8px;padding:0 18px;margin-top:20px}
+@media(min-width:680px){#buy{grid-template-columns:1fr 1fr}}
+#supp-v{background:var(--track);color:#fff}#supp-v .cols p+p{margin-top:8px}
+</style>
+<section class="band" id="food-v" data-v="food"><div class="days"></div><h2 id="ft"></h2><p id="fs" style="margin-top:8px"></p><ol id="meals"></ol>
+<p><b>החלפות:</b> עוף, הודו, דג או בשר רזה מתחלפים ביניהם באותה כמות. אורז, תפוחי אדמה, פסטה ובורגול מתחלפים גם הם. ירקות אפשר להוסיף חופשי.</p>
+<p><b>רעב או שבע?</b> אם אתה רעב, הוסף ירקות, פרי או עוד מנת חלבון. אם אתה שבע, השאר אוכל בצלחת. עדיף מים במקום שתייה ממותקת.</p>
+<p>הכמויות והחלבון הם הערכה. אם יש לך אלרגיה, סוכרת, מחלת כליות או תרופות קבועות, עבור על התפריט עם רופא או דיאטנית קלינית לפני שמתחילים.</p></section>
+<style>
+#work-v ol{margin:20px 0 28px}#work-v li{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid color-mix(in srgb,var(--ink) 20%,transparent)}#work-v li b{font:400 19px/1.35 "Secular One",Arial}
+</style>
+<section class="band how" id="work-v" data-v="work"><span class="pic wide" data-s="workday"></span><h2>יום עבודה<span data-w="0">, משמרת מ־8:00</span></h2><p data-w="0" style="margin-top:8px">לפי משמרת של 8 וחצי שעות, עד 16:30. נשארת עד 18:00? שתה את השייק ב־16:30 בעבודה, והזז את האימון ל־19:00 ואת הערב ל־20:15.</p><p data-w="1" style="margin:8px 0 26px">אכלי בוקר לפני היציאה, צהריים מהקופסה 4 עד 5 שעות אחר כך, ומנת ביניים לקראת סוף המשמרת. את האימון עשי בערך שעה אחרי הביניים, ואחריו ארוחת ערב.</p><ol data-w="0"><li><b>7:15</b><span>ארוחת הבוקר מהתפריט. אין זמן? יוגורט חלבון, בננה ושקדים לדרך.</span></li><li><b>12:00</b><span>צהריים מהקופסה: עוף עם אורז או הודו עם תפוחי אדמה, וירקות.</span></li><li><b>16:30</b><span>סוף המשמרת. ביום אימון: שייק חלבון ובננה. ביום הליכה: תפוח ושקדים.</span></li><li><b>17:30</b><span>אימון של כ־45 דקות, או הליכה.</span></li><li><b>19:00</b><span>ארוחת הערב מהתפריט.</span></li></ol><div class="cols">
+<div><span class="pic" data-s="lunch"></span><h3>מה לארוז</h3><p>קופסה עם הצהריים, קופסת ירקות, פרי, שקית שקדים ושייקר עם מנת אבקה יבשה. בעבודה מוסיפים לשייקר מים או חלב ושותים מיד.</p></div>
+<div><span class="pic" data-s="sandwich"></span><h3>אין מיקרוגל?</h3><p>כריך מ־3 פרוסות לחם מלא עם חזה עוף קר או טונה, וירקות בצד.</p></div>
+<div><span class="pic" data-s="pot"></span><h3>מתי לבשל</h3><p>במוצאי שבת לראשון, שני ושלישי. בשלישי בערב לרביעי וחמישי.</p></div>
+<div><span class="pic" data-s="cooler"></span><h3>שמירה על האוכל</h3><p>למקרר תוך שעתיים מהבישול. לעבודה בתיק קירור עם קרחום. אוכל מבושל שהיה בלי קירור יותר משעתיים, זורקים.</p></div>
+<div><span class="pic" data-s="out"></span><h3>קונים בחוץ</h3><p>צלחת עם חזה עוף, פרגית או שווארמה הודו, סלט ותוספת אחת של אורז או תפוחי אדמה. מהסופר: יוגורט חלבון או קוטג׳, לחמנייה מלאה ופרי.</p></div>
+<div><span class="pic" data-s="easy"></span><h3>אין כוח אחרי העבודה?</h3><p>עשה רק את ארבעת התרגילים הראשונים. אימון קצר עדיף על לוותר.</p></div>
+</div></section>
+<section class="band" data-v="shop"><span class="pic wide" data-s="shopping"></span><h2>רשימת קניות לשבוע</h2><p style="margin-top:8px">לפי התפריט. סמן מה כבר יש. את העוף, ההודו והדג שלא תבשל תוך יומיים שים בהקפאה.</p><div style="margin-top:16px"><div class="seg" id="two"></div></div><div id="buy"></div><button id="clr">נקה סימונים</button></section>
+<section class="band" id="supp-v" data-v="supp"><h2>אבקות ותוספים</h2><div class="cols">
+<div><span class="pic" data-s="whey"></span><h3>אבקת חלבון מי גבינה</h3><p>נוחה, לא חובה. מנה אחת, בערך 24 גרם חלבון, ביום אימון או כשחסר חלבון באוכל.</p><p>דוגמה נפוצה: <bdi dir="ltr">Optimum Nutrition Gold Standard Whey</bdi>. אם חלב מציק לך בבטן, חפש אבקה מסוג <bdi dir="ltr">Isolate</bdi>.</p></div>
+<div><span class="pic" data-s="creatine"></span><h3>קריאטין מונוהידרט</h3><p>התוסף עם הראיות הטובות ביותר לכוח ולשריר. 3 עד 5 גרם ביום, בכל שעה, גם בימי מנוחה. אין צורך בהעמסה.</p><p>המשקל יכול לעלות מעט בהתחלה בגלל מים בשריר. קנה קריאטין מונוהידרט בלבד, בלי תערובות.</p></div>
+<div><span class="pic" data-s="doctor"></span><h3>מי צריך לשאול רופא קודם</h3><p>מי שיש לו מחלת כליות, כליה אחת, לחץ דם גבוה או סוכרת, או שלוקח תרופות קבועות. לפני בדיקת דם ספר שאתה לוקח קריאטין, כי הוא משפיע על תוצאת הקריאטינין.</p></div>
+<div><span class="pic" data-s="nope"></span><h3>על מה לא לבזבז כסף</h3><p>שורפי שומן, מגבירי טסטוסטרון, חומצות אמינו בנפרד וגיינרים. גיינר הוא בעיקר סוכר וקלוריות. במקום אבקת קדם אימון, קפה רגיל מספיק.</p></div>
+<div><span class="pic" data-s="label"></span><h3>מה לבדוק באריזה</h3><p>אריזה סגורה, תווית בעברית עם פרטי היבואן, תאריך תפוגה ורשימת רכיבים קצרה. סימון של בדיקה חיצונית, כמו <bdi dir="ltr">Informed Sport</bdi> או <bdi dir="ltr">NSF</bdi>, הוא יתרון.</p></div>
+</div></section>
+<style>
+.how{background:var(--soft)}.cols{display:grid;gap:26px 40px;margin-top:22px}.cols h3{margin-bottom:6px}
+@media(min-width:680px){.cols{grid-template-columns:1fr 1fr}}
+.stop{background:var(--sun);color:#2a100b}.stop p{margin-top:10px;font-size:17px}
+</style>
+<section class="band how" data-v="tips"><h2>איך להתקדם בלי להיפצע</h2><div class="cols">
+<div><span class="pic" data-s="tips"></span><h3>בחירת משקל</h3><p>בחר משקל שבסוף הסט נשאר לך כוח לעוד 2 או 3 חזרות טובות. נשארו 5 או יותר? עלה דרגה כבר בסט הבא. נשארה אחת או פחות, או שהטכניקה מתפרקת? רד דרגה.</p></div>
+<div><span class="pic" data-s="up"></span><h3>מתי להעלות</h3><p>הגעת למספר החזרות הגבוה בכל הסטים, בשני אימונים רצופים? העלה את המשקל בקפיצה הכי קטנה שיש.</p></div>
+<div><span class="pic" data-s="warm"></span><h3>חימום וסיום</h3><p>לפני אימון כוח: 5 דקות הליכה קלה וסט אחד קל מהתרגיל הראשון. בסוף: 3 דקות הליכה איטית עד שהנשימה נרגעת.</p></div>
+<div><span class="pic" data-s="walk"></span><h3>קצב ההליכה</h3><p>קצב שבו אתה יכול לדבר במשפטים אבל לא לשיר. אם הברכיים מציקות, החלף באופניים או בהליכה במים.</p></div>
+<div><span class="pic" data-s="goal"></span><h3>היעד לטווח ארוך</h3><p>ארגון הבריאות העולמי ממליץ למבוגרים על לפחות 150 דקות פעילות מתונה בשבוע, ועל חיזוק כל קבוצות השרירים הגדולות לפחות פעמיים בשבוע. מתחילים מפחות ועולים בהדרגה.</p></div>
+<div><span class="pic" data-s="cal"></span><h3>פספסת יום?</h3><p>פשוט תמשיך לאימון הבא. השאר לפחות יום אחד בין שני אימוני כוח.</p></div>
+</div></section>
+<section class="band stop" data-v="train tips"><h2>לפני שמתחילים</h2><p>אם לא התאמנת תקופה ארוכה, כדאי לקבוע בדיקה אצל רופא המשפחה לפני האימון הראשון. זה חשוב במיוחד אם יש לך לחץ דם גבוה, סוכרת, בעיית לב, כאבים במפרקים או תרופות קבועות.</p><p data-w="1"><b>היריון:</b> אם את בהיריון, מתכננת היריון, מניקה או אחרי לידה, דברי עם רופא לפני שמתחילים את האימונים, את התפריט או תוספים.</p><p><b>עצור מיד</b> אם מופיעים כאב או לחץ בחזה, סחרחורת, או קוצר נשימה חריג. אם זה לא חולף תוך כמה דקות, או שאתה מרגיש שאתה עומד להתעלף, התקשר למד״א, 101. בכאב חזק בחזה מתקשרים מיד.</p></section>
+<nav id="bar" aria-label="ניווט"><a href="#today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11L12 4L21 11M6 9V20H18V9"/></svg>היום</a><a href="#train"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V15M6 6V18M18 6V18M21 9V15M6 12H18"/></svg>אימון</a><a href="#food"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12H21A9 9 0 0 1 3 12ZM8 8C6 6 10 5 8 3M14 8C12 6 16 5 14 3"/></svg>תפריט</a><a href="#shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4H6L8.5 15H18.5L21 7H7M10 19.5V20M17 19.5V20"/></svg>קניות</a><a href="#work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8H21V20H3ZM9 8V5H15V8M3 13H21"/></svg>עבודה</a></nav>
+<script>{
+const $=i=>document.getElementById(i);
+let who=0;
+const F={chest:'M102 84C114 80 130 82 140 92C142 108 134 120 120 122C110 122 104 118 102 114Z',sh:'M134 77C150 78 161 88 163 110C156 112 149 107 145 95C142 86 139 81 134 77Z',bi:'M149 114C156 112 163 114 165 120C168 134 168 146 166 152C160 154 156 150 154 144C151 134 149 124 149 114Z',fa:'M157 158C162 156 168 156 170 162C176 182 180 200 181 214L173 216C166 200 159 180 157 158Z',abs:'M102 124C110 127 120 126 120 134L118 190C114 204 106 212 102 214Z',ob:'M124 126C134 124 141 118 143 122C142 146 138 166 138 182C134 192 126 198 121 198L123 134Z',quad:'M106 226C116 214 134 204 142 204C147 226 145 262 138 290C130 298 120 298 114 290C108 268 105 246 106 226Z',shin:'M116 312C124 306 136 308 139 318C140 342 134 366 130 386L119 386C114 362 112 336 116 312Z'};
+const B={trap:'M102 52L110 60C116 70 130 74 138 78C126 84 114 96 110 118L102 140Z',sh:F.sh,tri:F.bi,fa:F.fa,lat:'M113 118C124 98 138 100 144 112C147 130 142 152 138 168C126 176 112 172 103 178L103 146Z',low:'M103 182C112 176 128 176 138 172L140 188C126 186 112 190 103 200Z',glu:'M102 206C112 194 134 190 144 200C150 220 146 236 134 240C120 244 106 240 102 232Z',ham:'M106 244C120 250 138 248 146 238C147 262 144 282 138 296L114 296C108 278 105 260 106 244Z',calf:'M113 306C122 300 138 302 141 314C142 338 136 356 128 366C118 360 112 340 111 322Z'};
+const N={chest:'חזה',sh:'כתפיים',bi:'יד קדמית',fa:'אמות',abs:'בטן',ob:'אלכסונים',quad:'ירך קדמית',shin:'שוק',trap:'גב עליון',tri:'יד אחורית',lat:'רחב גבי',low:'גב תחתון',glu:'ישבן',ham:'ירך אחורית',calf:'תאומים'};
+const S='M99 40L112 42L113 62C118 70 134 72 146 78C160 84 164 98 165 116C168 134 171 150 174 166C178 186 182 202 184 218L187 236C188 246 180 250 176 244L172 222C166 204 160 190 157 174C154 160 150 146 147 134C146 150 142 166 141 180C142 196 146 208 147 224C149 250 146 276 141 300C143 320 143 340 138 362C135 380 132 396 132 410L140 422C142 428 134 430 126 429L116 428C113 420 116 408 115 396C112 376 110 356 112 336C113 320 112 308 110 296C107 272 104 250 102 232L99 230Z';
+const wom=d=>d.replace(/(-?[\d.]+)[ ]?(?:,|(?=-)| )(-?[\d.]+)/g,(q,a,b)=>{let x=+a-100,y=+b;const K=[[60,.95],[80,.88],[130,.87],[170,.84],[212,1.1],[262,1.07],[300,1],[440,.98]];
+if(y>134&&x>=49)x-=y>200?2:6;else{let f=K[0][1];if(y>=440)f=.98;else for(let i=0;i<K.length-1;i++)if(y>=K[i][0]&&y<=K[i+1][0])f=K[i][1]+(K[i+1][1]-K[i][1])*(y-K[i][0])/(K[i+1][0]-K[i][0]);x*=f}
+return (100+x).toFixed(1)+' '+y});
+const mapW=M=>Object.fromEntries(Object.entries(M).map(([k,d])=>[k,wom(d)])),S1=wom(S),WF=mapW(F),WB=mapW(B);
+const body=(M0,on,w=who)=>{const M=w?(M0===F?WF:WB):M0,S0=w?S1:S,hair=w?'<path d="M100 2C76 2 74 26 78 44C80 56 84 62 92 64H108C116 62 120 56 122 44C126 26 124 2 100 2Z" fill="var(--hair)"/>':'';const h=`<path d="${S0}" fill="var(--skin)"/>`+Object.keys(M).map(k=>`<path d="${M[k]}" fill="${on.includes(k)?'var(--sun)':'var(--mus)'}"/>`).join('')+(M0===F?'<path d="M100 146H120M100 166H119M100 186H118" stroke="var(--skin)" stroke-width="2.5"/>':'');
+return `<svg viewBox="8 0 184 436" aria-hidden="true">${M0===F?hair:''}<ellipse cx="100" cy="26" rx="16" ry="20" fill="var(--skin)"/><g>${h}</g><g transform="matrix(-1 0 0 1 200 0)">${h}</g>${M0===F?'':hair}</svg>`};
+const names=(M,on)=>on.filter(k=>M[k]).map(k=>N[k]).join(', ');
+// איורי תנועה: צללית מהצד, מפרקים מחושבים לפי אורך גפיים
+const ln=(x,y,X,Y,w=5,c='met')=>`<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="var(--${c})" stroke-width="${w}" stroke-linecap="round"/>`;
+const limb=(a,b,l,k,w,c)=>{let dx=b[0]-a[0],dy=b[1]-a[1],q=Math.hypot(dx,dy),d=Math.min(q,2*l-.2);dx/=q;dy/=q;const h=Math.sqrt(l*l-d*d/4)*k,m=[a[0]+dx*d/2-dy*h,a[1]+dy*d/2+dx*h],e=[a[0]+dx*d,a[1]+dy*d];
+return ln(...a,...m,w,c)+ln(...m,...e,w-2,c)};
+const tail=(x,y)=>who?`<ellipse cx="${x}" cy="${y+4}" rx="14.5" ry="16" fill="var(--hair)"/>`:'';
+const man=p=>{const S=p.s,H=p.h,q=Math.hypot(S[0]-H[0],S[1]-H[1]),hd=p.hd||[S[0]+(S[0]-H[0])/q*19,S[1]+(S[1]-H[1])/q*19],t=p.toe||[p.f[0]+11,p.f[1]];
+return (p.a2?limb(S,p.a2,26,p.ek2||1,9,'far'):'')+(p.f2?limb(H,p.f2,40,p.kk2||-1,13,'far'):'')+limb(H,p.f,40,p.kk||-1,14,'fig')+ln(...p.f,...t,7,'fig')+ln(...H,...S,20,'fig')+(who?ln(hd[0]-8,hd[1]-5,hd[0]-15,hd[1]+13,8,'hair'):'')+`<circle cx="${hd[0]}" cy="${hd[1]}" r="10.5" fill="var(--fig)"/>`+`<g stroke="var(--soft)">${limb(S,p.a,26,p.ek||1,13,'soft')}</g>`+limb(S,p.a,26,p.ek||1,9,'fig')};
+const stack=x=>`<rect x="${x}" y="70" width="26" height="84" rx="2" fill="var(--met)"/>`+[80,90,100,110,120,130,140].map(y=>ln(x+3,y,x+23,y,2,'soft')).join('')+ln(x,158,x,-4,4)+ln(x+26,158,x+26,-4,4)+ln(x,-4,x+26,-4,4);
+const seat=ln(72,130,72,158,6)+ln(58,158,88,158,5)+ln(58,130,90,130,8,'pad');
+const back=ln(48,58,52,120,8,'pad');
+const bell=h=>ln(h[0]-9,h[1],h[0]+9,h[1],4)+ln(h[0]-9,h[1]-5,h[0]-9,h[1]+5,6)+ln(h[0]+9,h[1]-5,h[0]+9,h[1]+5,6);
+const sit={s:[68,68],h:[70,118],f:[112,155]};
+// o=1 תחילת התנועה, o=0 סיומה, וכל ערך ביניהם
+const mx=(o,a,b)=>a.map((v,i)=>b[i]+(v-b[i])*o),m1=(o,a,b)=>b+(a-b)*o;
+const at=(c,l,g)=>[c[0]+l*Math.cos(g*Math.PI/180),c[1]+l*Math.sin(g*Math.PI/180)];
+const front=o=>{const L=[mx(o,[44,96],[72,100]),mx(o,[42,62],[92,82])],R=L.map(([x,y])=>[200-x,y]),arm=(s,[e,h])=>ln(...s,...e,10,'fig')+ln(...e,...h,8,'fig');
+return ln(100,158,100,-6,6)+ln(30,-6,170,-6,5)+ln(80,40,80,120,6,'pad')+ln(120,40,120,120,6,'pad')+ln(78,130,122,130,9,'pad')+ln(L[1][0],-6,L[1][0],50)+ln(R[1][0],-6,R[1][0],50)+ln(90,84,90,112,22,'fig')+ln(110,84,110,112,22,'fig')+tail(100,50)+'<circle cx="100" cy="50" r="11" fill="var(--fig)"/>'+ln(90,124,76,128,14,'fig')+ln(76,128,76,154,11,'fig')+ln(110,124,124,128,14,'fig')+ln(124,128,124,154,11,'fig')+arm([80,80],L)+arm([120,80],R)+ln(L[1][0],L[1][1]-12,L[1][0],L[1][1]+8,6,'pad')+ln(R[1][0],R[1][1]-12,R[1][0],R[1][1]+8,6,'pad')};
+const top=x=>ln(x-14,102,x-16,88,11,'far')+ln(x+14,102,x+16,88,11,'far')+ln(x-24,112,x+24,112,24,'fig'),pate=x=>`<circle cx="${x}" cy="112" r="13" fill="var(--fig)" stroke="var(--soft)" stroke-width="2"/>`;
+const kick=(o,sup,a)=>{const f=at([88,75.4],79.6,m1(o,91.5,116)),d=mx(o,[11,0],[6,9]);return sup+ln(90,155,101,155,7,'far')+man({s:[92,30],h:[88,75.4],f,toe:[f[0]+d[0],f[1]+d[1]],f2:[90,155],a})};
+const flat=ln(34,130,92,130,8,'pad')+ln(42,134,42,158)+ln(84,134,84,158);
+const wall=ln(135,158,135,-8,7);
+const disc=(x,y)=>`<circle cx="${x}" cy="${y}" r="11" fill="var(--met)" stroke="var(--soft)" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="6.5" fill="none" stroke="var(--soft)" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="2.5" fill="var(--fig)"/>`;
+const bellv=(x,y)=>ln(x,y-8,x,y+8,4)+ln(x-5,y-8,x+5,y-8,6)+ln(x-5,y+8,x+5,y+8,6);
+const lean=p=>ln(124,106,160,106,8,'pad')+ln(127,110,127,158)+ln(157,110,157,158)+man({s:[112,60],h:[70,84],f:[78,155],a2:[136,102],ek2:-1,...p});
+const G={
+press:o=>{const a=mx(o,[86,84],[117,78]);return stack(6)+ln(32,-4,96,-4)+seat+back+man({...sit,a})+ln(96,-4,a[0]+3,a[1]-10)+ln(a[0]+3,a[1]-10,a[0]+3,a[1]+9,6,'pad')},
+ohp:o=>{const a=mx(o,[88,58],[84,20]);return stack(6)+ln(32,40,44,40)+seat+back+man({...sit,a})+ln(44,40,a[0],a[1]-5)+ln(a[0]-8,a[1]-3,a[0]+10,a[1]-3,6,'pad')},
+fly:front,
+tri:o=>{const a=at([80,55.6],26,m1(o,-32,75));return stack(158)+ln(158,-4,112,-4)+ln(112,-4,a[0]+2,a[1],2)+man({s:[84,30],h:[80,75.4],f:[82,155],a})+ln(a[0]-6,a[1]+2,a[0]+9,a[1]+2,5,'pad')},
+row:o=>{const a=mx(o,[121,82],[90,90]);return stack(164)+ln(a[0],a[1],164,90,2)+ln(50,126,98,126,8,'pad')+ln(62,130,62,158)+ln(92,130,140,150)+ln(140,158,146,104,6)+man({s:[70,64],h:[70,114],f:[135,130],toe:[139,116],a})+ln(a[0]+1,a[1]-7,a[0]+1,a[1]+7,5,'pad')},
+squat:o=>{const f=mx(o,[112,100],[134,92]);return stack(172)+ln(40,150,172,150)+ln(50,158,150,158)+ln(60,140,60,150)+ln(24,72,52,130,8,'pad')+ln(54,138,86,138,8,'pad')+ln(f[0]+9,f[1]+20,f[0]+9,150)+man({s:[40,82],h:[68,124],f,toe:[f[0]+2,f[1]-12],a:[74,120]})+ln(f[0]+9,f[1]-24,f[0]+9,f[1]+20,7,'pad')+ln(74,124,74,138,4)},
+kick:o=>kick(o,ln(136,158,136,60,6)+ln(124,60,150,60,6,'pad'),[128,57]),
+ham:o=>{const g=m1(o,8,88),f=at([119,101],39.8,g),b=at(f,9,g+90);return stack(6)+ln(32,150,150,150)+ln(84,122,84,150)+ln(58,50,62,112,8,'pad')+ln(66,122,108,122,8,'pad')+ln(120,150,120,106)+man({s:[76,60],h:[80,110],f,toe:at(f,11,g-90),a:[98,104]})+ln(108,90,108,93,12,'pad')+ln(120,106,...b,4)+`<circle cx="${b[0]}" cy="${b[1]}" r="6" fill="var(--pad)"/>`},
+calf:o=>{const u=m1(o,0,-11);return ln(140,158,140,50,6)+ln(128,50,152,50,6,'pad')+man({s:[90,29+u],h:[88,75.4+u],f:[88,155+u],toe:[100,156],a:[130,48]})},
+pallof:o=>{const y=m1(o,84,42),e=mx(o,[58,92],[67,75]);return `<rect x="160" y="58" width="34" height="76" rx="4" fill="var(--met)"/>`+[70,82,94,106,118].map(q=>ln(167,q,187,q,2,'soft')).join('')+ln(160,84,82,y,2)+top(80)+ln(54,108,...e,10,'fig')+ln(...e,78,y,8,'fig')+ln(106,108,160-e[0],e[1],10,'fig')+ln(160-e[0],e[1],82,y,8,'fig')+pate(80)+ln(72,y-2,88,y-2,6,'pad')},
+pull:o=>{const a=mx(o,[90,18],[98,62]);return stack(150)+ln(150,-4,94,-4)+ln(94,-4,a[0]+2,a[1],2)+seat+man({...sit,a})+ln(150,104,108,104)+ln(104,104,112,104,11,'pad')+ln(a[0]-12,a[1]+3,a[0]+14,a[1]-2,5,'pad')},
+curl:o=>{const a=at([91.5,55.9],25.9,m1(o,80,-35));return man({s:[90,30],h:[88,75.4],f:[88,155],a})+disc(...a)}};
+// גרסאות הבית
+const H={...G,
+press:o=>{const a=mx(o,[64,66],[52,28]);return ln(24,82,54,124,8,'pad')+ln(58,130,92,130,8,'pad')+ln(36,104,36,158)+ln(74,134,74,158)+ln(28,158,88,158,5)+man({s:[41,77],h:[70,118],f:[112,155],a})+disc(...a)},
+ohp:o=>{const a=mx(o,[86,58],[78,18]);return seat+back+man({...sit,a})+disc(...a)},
+fly:o=>{const e=mx(o,[46,88],[72,94]),h=mx(o,[30,62],[90,72]);return ln(100,34,100,120,34,'pad')+ln(100,130,100,158,6)+ln(78,158,122,158,5)+ln(90,84,90,112,22,'fig')+ln(110,84,110,112,22,'fig')+tail(100,50)+'<circle cx="100" cy="50" r="11" fill="var(--fig)"/>'+[1,-1].map(d=>{const X=x=>100+(x-100)*d;return ln(X(90),124,X(76),128,14,'fig')+ln(X(76),128,X(76),154,11,'fig')+ln(X(80),80,X(e[0]),e[1],13,'soft')+ln(X(80),80,X(e[0]),e[1],10,'fig')+ln(X(e[0]),e[1],X(h[0]),h[1],8,'fig')+bellv(X(h[0]),h[1])}).join('')},
+tri:o=>{const a=at([88,70],25.8,m1(o,90,160));return lean({a})+bell(a)},
+row:o=>{const a=mx(o,[112,110],[92,86]);return lean({a})+bell(a)},
+squat:o=>{const h=mx(o,[70,118],[96,75.4]),g=(4+34*Math.sin(Math.PI*o))*Math.PI/180,S=[h[0]+50*Math.sin(g),h[1]-50*Math.cos(g)],a=[S[0]+22,S[1]+17];return flat+man({s:S,h,f:[100,155],a})},
+kick:o=>kick(o,wall,[131,46]),
+ham:o=>{const h=mx(o,[98,75.6],[78,84]),g=m1(o,4,62)*Math.PI/180,S=[h[0]+50*Math.sin(g),h[1]-50*Math.cos(g)],a=[S[0]+m1(o,6,-8),S[1]+49];return man({s:S,h,f:[100,155],a})+disc(...a)},
+calf:o=>{const u=m1(o,0,-11);return wall+man({s:[90,29+u],h:[88,75.4+u],f:[88,155+u],toe:[100,156],a:[131,44]})},
+pallof:o=>wall+ln(88,155,99,155,7,'far')+man({s:[90,26],h:[88,75.4],f2:[88,155],f:mx(o,[88,155],[112,116]),a:[131,42]}),
+pull:o=>{const u=m1(o,4,-6);return tail(100,16)+'<circle cx="100" cy="16" r="11" fill="var(--fig)"/>'+ln(100,24,100,44,9,'fig')+ln(91,46,92,78,20,'fig')+ln(109,46,108,78,20,'fig')+[1,-1].map(d=>{const X=x=>100+(x-100)*d;return ln(X(91),84,X(88),154,13,'fig')+ln(X(88),156,X(82),156,7,'fig')+ln(100,38,X(79),42+u,11,'fig')+ln(X(79),42+u,X(68),92+u,9,'fig')+disc(X(67),94+u)}).join('')}};
+G.wallp=G.press;H.wallp=o=>{const g=m1(o,24,35)*Math.PI/180,p=l=>[66+l*Math.sin(g),155-l*Math.cos(g)];return ln(174,158,174,-8,8)+man({s:p(129),h:p(79.6),f:[66,155],a:[166,56]})};
+G.chair=H.chair=o=>ln(46,80,50,126,6,'pad')+H.squat(o);
+// תרגילים במבט מלפנים
+const bust=(y,L)=>tail(100,y-62)+`<circle cx="100" cy="${y-62}" r="11" fill="var(--fig)"/>`+ln(100,y-54,100,y-34,9,'fig')+ln(91,y-34,93,y-6,19,'fig')+ln(109,y-34,107,y-6,19,'fig')+ln(92,y-2,108,y-2,20,'fig')+L;
+const shoe=(x,d)=>ln(x,155,x+d*7,155,7,'fig');
+G.sumo=H.sumo=o=>{const y=m1(o,80,116),b=ln(66,126,134,126,8,'pad')+ln(72,130,72,158)+ln(128,130,128,158);return b+limb([92,y],[60,153],40,1,14,'fig')+limb([108,y],[140,153],40,-1,14,'fig')+shoe(60,-1)+shoe(140,1)+bust(y,ln(83,y-36,74,y-16,9,'fig')+ln(74,y-16,97,y-22,8,'fig')+ln(117,y-36,126,y-16,9,'fig')+ln(126,y-16,103,y-22,8,'fig'))};
+G.abd=H.abd=o=>{const f=at([91,80],75,m1(o,93,126));return ln(148,72,148,126,6,'pad')+ln(148,122,180,122,8,'pad')+ln(150,126,150,158)+ln(178,126,178,158)+ln(109,80,110,153,14,'fig')+shoe(110,1)+ln(91,80,...f,14,'fig')+ln(...f,f[0]-7,f[1]+2,7,'fig')+bust(80,ln(83,44,68,60,9,'fig')+ln(68,60,86,74,8,'fig')+ln(117,44,130,62,9,'fig')+ln(130,62,147,72,8,'fig'))};
+G.latr=H.latr=o=>{const g=m1(o,80,4),a=at([81,42],50,180-g);return ln(91,80,89,153,14,'fig')+ln(109,80,111,153,14,'fig')+shoe(89,-1)+shoe(111,1)+bust(80,ln(81,42,...a,9,'fig')+ln(119,42,200-a[0],a[1],9,'fig')+disc(...a)+disc(200-a[0],a[1]))};
+const walk=p=>{const leg=q=>{q=(q%1+1)%1;return q<.5?[100+18*(1-4*q),155]:[100+18*(4*q-3),155-15*Math.sin((q-.5)*2*Math.PI)]},A=leg(p),C=leg(p+.5),w=18*Math.cos(2*Math.PI*p);
+return (ln(52,162,160,162,8,'pad')+ln(156,158,164,52,5)+ln(150,52,172,50,8,'pad'))+ln(...C,C[0]+11,C[1],7,'far')+man({s:[103,27],h:[100,76.5],f:A,f2:C,a:[104-w*.9,73],a2:[104+w*.9,73],ek2:1})};
+const Q={sumo:'sumo squat to bench',abd:'standing hip abduction',latr:'dumbbell lateral raise',wallp:'chest press machine',chair:'sit to stand exercise',press:'chest press machine',ohp:'shoulder press machine',fly:'pec deck machine',tri:'triceps cable pushdown',row:'seated cable row',squat:'seated leg press machine',kick:'standing cable glute kickback',ham:'seated leg curl machine',calf:'standing calf raise',pallof:'pallof press cable',pull:'lat pulldown machine',curl:'dumbbell biceps curl'};
+const HQ={sumo:'sumo squat to chair',abd:'standing side leg raise chair',latr:'dumbbell lateral raise',wallp:'wall push up',chair:'sit to stand exercise',press:'incline dumbbell bench press',ohp:'seated dumbbell shoulder press',fly:'incline dumbbell fly',tri:'dumbbell triceps kickback',row:'one arm dumbbell row bench',squat:'goblet squat to bench',kick:'standing hip extension wall',ham:'dumbbell romanian deadlift',calf:'standing calf raise wall',pallof:'standing knee raise wall',pull:'dumbbell shrug',curl:'dumbbell biceps curl'};
+const TOP=k=>k==='pallof'&&!st.place;
+const pic=(k,o)=>k==='walk'?walk(o):(TOP(k)?'':ln(4,161,202,161,2))+(st.place?H:G)[k](o);
+const fr=(k,o,c,an)=>`<figure><svg viewBox="0 -14 206 180" role="img" aria-label="${k==='walk'?'הליכה':E[k][1+st.place][0]}, ${c}" ${an?`data-an="${k}"`:''}>${pic(k,o)}</svg><figcaption>${c}${TOP(k)?', מבט מלמעלה':''}</figcaption></figure>`;
+const move=k=>`<div class="mv">${st.still?(k==='walk'?fr(k,.02,'צעד'):fr(k,1,'התחלה')+fr(k,0,'סיום התנועה')):fr(k,1,k==='walk'?'קצב הליכה נוח':'כך נראית התנועה',1)}</div>`;
+// שנייה וקצת בביצוע, שתיים בחזרה
+const ease=x=>x*x*(3-2*x),beat=t=>{t%=4.6;return t<.5?1:t<1.7?1-ease((t-.5)/1.2):t<2.2?0:t<4.2?ease((t-2.2)/2):1};
+let last=0;const tick=n=>{requestAnimationFrame(tick);if(n-last<30)return;last=n;for(const v of document.querySelectorAll('[data-an]')){const b=v.getBoundingClientRect();if(!b.height||b.bottom<0||b.top>innerHeight)continue;const k=v.dataset.an;v.innerHTML=pic(k,k==='walk'?n/1150%1:beat(n/1000))}};
+// ציורי אוכל וציוד
+const Ci=(x,y,r,f,o='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${o}/>`,El=(x,y,a,b,f,o='')=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${o}/>`,Pa=(d,f,o='')=>`<path d="${d}" fill="${f}" ${o}/>`,St=(d,c,w=3)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`,Re=(x,y,w,h,r,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`;
+const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const O={
+plate:()=>El(2,5,50,49,'#0003')+Ci(0,0,49,'#fff')+Ci(0,0,37,'#f0eae4'),
+bowl:c=>El(2,4,33,32,'#0003')+Ci(0,0,32,'#fff')+Ci(0,0,26,c||'#fffaf0'),
+bread:()=>Pa('M-15 17V-3C-24-9-16-20 0-20S24-9 15-3V17Z','#a9622f')+Pa('M-11 13V-5C-17-9-12-16 0-16S17-9 11-5V13Z','#e9bd85')+many(6,i=>Ci(-7+i%3*7,-8+(i>>1)*6,1.2,'#b98247')),
+omelet:()=>Pa('M-26 7C-26-22 26-22 26 7C14 13-14 13-26 7Z','#f6c02c')+Pa('M-26 7C-14 13 14 13 26 7C15 6-15 6-26 7Z','#d99a1c')+many(7,i=>Ci(-15+i*5,-5+(i*7)%9-4,1.5,'#3f8a3c')),
+egg:()=>El(0,0,10,13,'#fff')+Ci(0,1,6,'#f7b52a')+Ci(-2,-1,1.6,'#ffe08a'),
+salad:()=>many(7,i=>El(-15+i*5,(i%2)*9-5,9,5.5,i%2?'#4f9b3f':'#76b852',`transform="rotate(${i*47} ${-15+i*5} ${(i%2)*9-5})"`))+[[-10,-5],[7,5],[12,-8]].map(([x,y])=>Ci(x,y,5.5,'#d8372b')+Ci(x-1.5,y-1.5,1.5,'#ffb0a0')).join('')+[[-3,6],[2,-9]].map(([x,y])=>Ci(x,y,5.5,'#3d7f35')+Ci(x,y,4.2,'#d8efb4')).join(''),
+chicken:()=>Pa('M-25 4C-26-13-6-18 9-15C24-12 29 0 20 8C10 17-22 17-25 4Z','#b86d2c')+Pa('M-22 1C-22-12-5-15 8-12C21-10 25-1 18 5C8 12-20 12-22 1Z','#e3a257')+St('M-12-9L-5 8M-1-12L7 8M10-11L16 4','#8a4a1c',3),
+rice:()=>Pa('M-22 9C-22-17 22-17 22 9C12 15-12 15-22 9Z','#fffdf3')+many(16,i=>El(-15+(i*11)%31,-6+(i*7)%15,2.6,1,'#dccfae',`transform="rotate(${i*40} ${-15+(i*11)%31} ${-6+(i*7)%15})"`)),
+patty:()=>Ci(1,2,11,'#5f2f18')+Ci(0,0,11,'#93522b')+St('M-5-4L4-6M-6 2L5 1','#6d3719',2),
+potato:()=>Pa('M-10 4C-12-8 4-12 11-4C14 4 4 10-10 4Z','#d49326')+Pa('M-8 2C-9-7 3-10 9-4C11 2 3 6-8 2Z','#f7d06f'),
+rawpot:()=>El(1,2,15,11,'#0002')+El(0,0,15,11,'#c79558')+[[-6,-2],[3,3],[7,-3]].map(([x,y])=>Ci(x,y,1.3,'#8b5f2c')).join(''),
+salmon:()=>Pa('M-28 5C-20-14 18-16 28-3C24 12-16 16-28 5Z','#e56b43')+St('M-14-6C-9 0-11 6-14 9M-2-9C4-2 2 6-1 10M11-9C16-3 15 4 12 8','#ffc2a3',2.5),
+lemon:()=>Ci(0,0,9,'#f0b914')+Ci(0,0,7,'#fff3a8')+St('M-6 0H6M-3-5L3 5M3-5L-3 5','#f0c93a',1.3),
+shake:()=>El(2,33,20,4,'#0003')+Pa('M-17-30H17L12 32H-12Z','#ffffffcc')+Pa('M-15.5-17H15.5L11.5 29H-11.5Z','#c98a5d')+El(0,-17,15.5,3.5,'#e6b48d')+St('M4-18L13-44','#d8372b',4),
+banana:()=>Pa('M-24-9C-18 12 8 18 25-2C27-5 23-8 20-6C6 4-10 1-18-12C-20-15-25-13-24-9Z','#f8cf31')+St('M-20-6C-12 9 8 11 22-3','#d9a514',1.8)+Ci(-21.5,-12,2.6,'#6b4a1b'),
+apple:()=>El(1,18,14,3,'#0003')+Pa('M0-10C-8-17-20-9-18 4C-16 17-6 20 0 16C6 20 16 17 18 4C20-9 8-17 0-10Z','#d23329')+St('M0-10C0-15 2-18 4-20','#5b3a1a',2.5)+Pa('M4-15C8-22 15-21 16-19C13-14 8-13 4-15Z','#5a9e41')+El(-9,-3,3,5,'#ff9c8e'),
+almond:()=>Pa('M-9 0C-5-7 5-7 10 0C5 7-5 7-9 0Z','#a55f2a')+St('M-5-1C0-3 4-2 7 0M-4 2C0 3 3 3 5 2','#d99a5e',1.1),
+nuts:()=>many(8,i=>`<g transform="translate(${-14+i%3*13+(i%2)*3} ${-9+(i/3|0)*9}) rotate(${i*50})">${O.almond()}</g>`),
+tuna:()=>Pa('M-24-6V10C-24 21 24 21 24 10V-6Z','#8fa0a8')+St('M-24 4C-24 14 24 14 24 4','#c4d0d5',2)+El(0,-6,24,10,'#dfe7ea')+El(0,-6,20,7.5,'#d8a585')+St('M-12-7L-4-9M0-4L10-6M-8-2L0-3','#f3d3bd',3),
+curd:()=>O.bowl('#fdfcf5')+many(22,i=>{const q=i*2.4,d=4.4*Math.sqrt(i);return Ci(Math.cos(q)*d,Math.sin(q)*d,4,i%3?'#fff':'#e6dfcb')}),
+oats:()=>O.bowl('#fff8ea')+many(14,i=>El(-16+(i*11)%32,-15+(i*7)%30,3,2,'#d3a867'))+[[-8,-9],[5,-12],[11,0]].map(([x,y])=>Ci(x,y,7,'#e9c95c')+Ci(x,y,5.5,'#fff0b0')+Ci(x,y,1.3,'#b98e2c')).join('')+`<g transform="translate(-9 9)">${O.almond()}</g><g transform="translate(6 12) rotate(40)">${O.almond()}</g>`,
+soup:()=>O.bowl('#c4732b')+many(16,i=>El(-17+(i*13)%35,-15+(i*11)%31,3.2,2.4,i%3?'#8f4a18':'#e29a45'))+[[-9,-6],[8,5],[3,-13]].map(([x,y])=>Ci(x,y,4,'#f28a25')).join('')+many(4,i=>El(-8+i*6,8-i*4,2.5,1.3,'#4f9b3f')),
+pan:()=>St('M40 0H76','#2d2624',10)+El(3,5,45,44,'#0003')+Ci(0,0,44,'#2d2624')+Ci(0,0,37,'#cf3d26')+[[-13,-10],[14,-7],[0,15]].map(([x,y])=>El(x,y,12,10,'#fff')+Ci(x,y,5.5,'#f7b52a')).join('')+many(8,i=>Ci(-24+(i*17)%50,-20+(i*13)%42,2,'#4f9b3f')),
+tahini:()=>Ci(0,0,13,'#fff')+Ci(0,0,10,'#e8d2a6')+St('M-5 0C-3-5 5-4 4 1','#c9ac74',2),
+milk:()=>El(2,33,18,4,'#0003')+Pa('M-15-16L-9-32H9L15-16V32H-15Z','#fff')+Pa('M-15-16L-9-32H9L15-16Z','#d5dfe8')+Re(-15,0,30,18,0,'#2f78b7')+Re(-8,-37,16,6,1,'#2f78b7'),
+yog:()=>El(1,19,14,3,'#0003')+Pa('M-16-14H16L12 18H-12Z','#fff')+Pa('M-14.5-4H14.5L13 8H-13Z','#b93a26')+Re(-18,-18,36,5,2,'#cfd6da'),
+oil:()=>El(1,33,13,3,'#0003')+Pa('M-5-36H5V-18C12-12 12-8 12 0V32H-12V0C-12-8-12-12-5-18Z','#7f8f24')+Re(-6,-42,12,8,2,'#4a3a1c')+Re(-12,2,24,16,0,'#fff4c9'),
+sack:(c='#e9dcc0')=>El(1,30,20,4,'#0003')+Pa('M-18-22C-10-17 10-17 18-22L21 28C10 33-10 33-21 28Z',c)+Pa('M-18-22C-14-30 14-30 18-22C10-17-10-17-18-22Z','#c9b78f')+Re(-11,-4,22,16,2,'#b93a26'),
+box:()=>El(2,28,52,6,'#0003')+Re(-50,-26,100,54,9,'#3d2c28')+Re(-45,-21,52,44,5,'#f0eae4')+Re(11,-21,34,20,4,'#f0eae4')+Re(11,3,34,20,4,'#f0eae4')+at0('rice',-31,2,.6)+at0('chicken',-8,2,.65)+at0('salad',28,-11,.55)+at0('almond',21,13,.9)+at0('almond',34,12,.9,40),
+pot:()=>El(2,30,40,6,'#0003')+St('M-38-6H-48V6H-38M38-6H48V6H38','#4b4b4b',5)+Pa('M-38-18H38V18C38 28-38 28-38 18Z','#8b9499')+Re(-38,-18,10,40,0,'#b4bcc0')+El(0,-18,38,8,'#5d666b')+El(0,-18,33,6,'#e29a45')+St('M-12-32C-18-38-6-42-12-48M8-32C2-38 14-42 8-48','#fff',3),
+cooler:()=>El(2,32,40,5,'#0003')+St('M-22-20C-22-44 22-44 22-20','#1f4f78',5)+Re(-38,-20,76,52,8,'#2f78b7')+Re(-38,-20,76,13,6,'#23608f')+St('M0 0V24M-10 6L10 18M10 6L-10 18','#fff',3.5),
+sandwich:()=>El(2,18,40,5,'#0003')+Pa('M-38 16C-38 10 38 10 38 16V20H-38Z','#c98a4a')+Pa('M-40 10C-30 2-22 14-12 6S8 14 16 6S32 12 40 8V14H-40Z','#5a9e41')+Re(-36,1,72,7,3,'#d8372b')+Re(-37,-5,74,8,4,'#efd2ae')+Pa('M-38-5C-38-26 38-26 38-5Z','#c98a4a')+many(7,i=>El(-22+i*7,-13-(i%2)*4,2.2,1.2,'#f6e2b8')),
+wrap:()=>O.plate()+at0('chicken',-14,-12,.7)+at0('rice',14,-10,.7)+at0('salad',0,17,.85),
+tub:(c='#2d2624',t='#f0b914')=>El(2,36,28,5,'#0003')+Re(-26,-28,52,64,7,c)+Re(-28,-38,56,14,4,'#191312')+Re(-26,-10,52,28,0,t)+St('M-13 4H13M-13-3V11M-8-6V14M13-3V11M8-6V14',c,3),
+jar:()=>El(2,28,22,4,'#0003')+Re(-20,-18,40,46,6,'#fff')+Re(-21,-28,42,12,4,'#2f78b7')+Re(-20,-4,40,18,0,'#2f78b7')+St('M-8 5H8M0-1V11','#fff',3),
+scoop:()=>St('M8 0H34','#d5dfe8',6)+Pa('M-16-8H10V4C10 14-16 14-16 4Z','#d5dfe8')+El(-3,-8,13,5,'#fff'),
+steth:()=>St('M-22-34V-14C-22 6 8 6 8-14V-34M-7 1V14C-7 34 26 34 26 12','#2f4a5c',5)+Ci(26,6,9,'#b4bcc0')+Ci(26,6,4.5,'#6d7a81')+St('M-22-34H-18M8-34H4','#2f4a5c',7),
+no:()=>Ci(0,0,34,'none','stroke="#b93a26" stroke-width="8"')+St('M-23-23L23 23','#b93a26',8),
+tag:()=>Re(-30,-34,60,68,5,'#fff')+St('M-20-22H20M-20-12H20M-20-2H6','#8b8481',3)+Ci(12,18,11,'#3f8a3c')+St('M7 18L11 22L18 13','#fff',3),
+bell:()=>El(2,18,46,5,'#0003')+Re(-20,-4,40,8,2,'#b4bcc0')+[-1,1].map(d=>Re(d*27-6,-20,12,40,4,'#3d3432')+Re(d*39-5,-14,10,28,4,'#5c504d')).join(''),
+arrow:()=>St('M0 22V-18M-14-6L0-20L14-6','#3f8a3c',8),
+flag:()=>St('M-14 32V-30','#5b3a1a',5)+Pa('M-12-30C0-38 10-22 26-30V-6C10 2 0-14-12-6Z','#d8372b'),
+cal:()=>El(2,30,32,4,'#0003')+Re(-30,-26,60,56,6,'#fff')+Re(-30,-26,60,15,6,'#b93a26')+many(7,i=>Re(-24+i%4*13,-4+(i>>2)*15,9,9,2,i===2?'#f0b914':'#e4dad5'))+St('M-16-32V-20M16-32V-20','#3d3432',4),
+clock:()=>Ci(2,3,31,'#0003')+Ci(0,0,31,'#fff')+Ci(0,0,31,'none','stroke="#3d3432" stroke-width="5"')+St('M0-16V0L12 8','#3d3432',4.5),
+eggbox:()=>El(2,18,40,5,'#0003')+many(5,i=>El(-28+i*14,-4,8,11,i%2?'#e2b184':'#f3d9bd'))+Pa('M-39-2H39L33 18H-33Z','#9aa39a')+many(4,i=>St(`M${-21+i*14} 0V16`,'#7c867c',2)),
+tomato:()=>El(1,14,12,3,'#0003')+Ci(0,0,14,'#d8372b')+El(-5,-5,3,4,'#ff9c8e')+St('M-6-12L0-10L6-12M0-10V-16','#3f7d35',3),
+cuke:()=>`<g transform="rotate(-18)">${Re(-30,-8,60,16,8,'#3d7f35')+St('M-22-3H20M-18 3H22','#79b45c',1.6)}</g>`,
+bag:()=>El(2,36,30,5,'#0003')+at0('tomato',-14,-22,.9)+at0('bread',12,-24,.95)+at0('cuke',2,-26,.8,60)+Pa('M-28-14H28L24 36H-24Z','#c99a62')+Pa('M-28-14H-16L-14 36H-24Z','#ddb27b'),
+shoe:()=>El(0,17,38,4,'#0003')+Pa('M-32-14C-24-8-14-10-8-16C2-4 14 0 28 3C35 5 35 12 33 13H-33Z','#b93a26')+Re(-34,10,69,7,3.5,'#fff')+St('M-4-8L-9-2M4-3L-1 3M12 0L8 5','#fff',2.5)};
+const at0=(k,x,y,z=1,q=0)=>`<g transform="translate(${x} ${y}) rotate(${q}) scale(${z})">${O[k]()}</g>`;
+const Y='#f3a953',R2='#e0705a',G2='#a9c8c0',B2='#f6d7c9';
+const SC={
+eggs:[B2,['plate',74,56],['omelet',74,44],['salad',74,72,.9],['curd',146,36,.72],['bread',138,84],['bread',166,80,1,12]],
+oat:[G2,['oats',86,56,1.4],['banana',158,42,.95],['nuts',158,84,.8]],
+shk:[Y,['pan',74,56,.98],['bread',164,74,1,10],['tahini',164,28,1.1]],
+chk:[G2,['plate',100,56,1.05],['chicken',82,44,1.05],['rice',122,48,.95],['salad',98,76,.95]],
+trk:[B2,['plate',100,56,1.05],['patty',78,42],['patty',98,34],['patty',88,60],['potato',124,46],['potato',132,62],['potato',116,60],['salad',98,82,.7]],
+sal:[G2,['plate',100,56,1.05],['salmon',90,42,1.05],['potato',122,62],['potato',108,74],['potato',130,46],['salad',80,72,.75],['lemon',44,22,1.1]],
+shake:[Y,['shake',74,62,1.1],['banana',126,40,1.05],['apple',158,74],['nuts',116,84,.7]],
+fru:[R2,['apple',76,56,1.7],['nuts',138,60,1.35]],
+tuna:[Y,['plate',118,56],['salad',118,54,1.35],['tuna',44,64,1.1],['bread',170,82,.95,10],['tahini',170,30]],
+cot:[B2,['curd',64,56,1.25],['egg',118,40,1.2,-15],['egg',142,50,1.2,15],['salad',132,82,.8],['bread',174,56,.95,8]],
+lent:[G2,['soup',78,56,1.4],['bread',146,78,1,-8],['bread',168,72,1,12],['yog',152,30,.9]],
+lunch:[Y,['box',86,58,1.25],['apple',174,40,.85],['shake',172,84,.5]],sandwich:[G2,['sandwich',90,58,1.3],['tomato',164,42],['cuke',166,82,.7]],
+pot:[R2,['pot',100,66,1.1]],cooler:[B2,['cooler',86,62,1.1],['yog',152,74]],out:[Y,['wrap',100,56,1.05]],easy:[G2,['clock',62,56],['bell',138,60]],
+workday:[B2,['box',72,64,1],['clock',164,36,.75],['apple',150,86,.8],['shake',182,82,.55]],shopping:[G2,['bag',62,66,1.05],['milk',116,64],['eggbox',164,78,.85],['yog',160,36,.8]],
+whey:[Y,['tub',78,60,1.15],['scoop',136,78,1.1]],creatine:[B2,['jar',80,58,1.35],['scoop',138,76]],doctor:[G2,['steth',98,56,1.15]],nope:[B2,['tub',100,58,1],['no',100,56,1.2]],label:[Y,['tag',100,56,1.2]],
+tips:[R2,['bell',100,56,1.45]],up:[G2,['bell',76,66],['arrow',154,56,1.3]],warm:[Y,['shoe',72,64,1.1],['clock',152,54,.85]],walk:[B2,['shoe',72,42,1],['shoe',130,82,1]],goal:[Y,['flag',98,62,1.2]],cal:[G2,['cal',100,56,1.2]],
+prot:[R2,['chicken',52,38,1.25],['salmon',138,34,1.05],['tuna',52,84],['eggbox',140,86,.95]],cold:[G2,['milk',52,58,1.05],['curd',104,62,.95],['yog',158,58,1.2]],
+veg:[B2,['tomato',38,40,1.2],['cuke',92,32],['rawpot',46,84,1.15],['apple',148,38,1.05],['banana',122,80,1.15],['tomato',84,74]],
+dry:[Y,['sack',42,62,1.05],['oil',86,58],['bread',126,64,1.25],['nuts',168,74]],extra:[B2,['tub',70,60],['jar',138,64,1.05]]};
+const scene=k=>{const [b,...a]=SC[k];return `<svg viewBox="0 0 200 112" aria-hidden="true"><rect width="200" height="112" fill="${b}"/>${a.map(q=>at0(...q)).join('')}</svg>`};
+const MP=[['eggs','chk','shake','tuna'],['oat','chk','fru','cot'],['eggs','trk','shake','lent'],['oat','trk','fru','tuna'],['eggs','chk','shake','cot'],['oat','sal','fru','chk'],['shk','chk','fru','lent']];
+const MN={eggs:'חביתה, קוטג׳ ולחם',oat:'יוגורט, שיבולת שועל ובננה',shk:'שקשוקה וטחינה',chk:'חזה עוף, אורז וירקות',trk:'קציצות הודו ותפוחי אדמה',sal:'סלמון ותפוחי אדמה',shake:'שייק חלבון ובננה',fru:'תפוח ושקדים',tuna:'סלט טונה, לחם וטחינה',cot:'קוטג׳, ביצים וסלט',lent:'מרק עדשים ויוגורט'};
+const BP={'חלבון':'prot','מקרר':'cold','ירקות ופירות':'veg','מזווה':'dry','לא חובה':'extra'};
+// תפריט: שם, פירוט, גרם חלבון
+const eggs=['בוקר','חביתה מ־3 ביצים, 125 גרם קוטג׳, 3 פרוסות לחם מלא וסלט ירקות.',46],oat=['בוקר','גביע יוגורט חלבון, 80 גרם שיבולת שועל, בננה וחופן קטן של שקדים (20 גרם).',36,'במקום שיבולת שועל: 3 פרוסות לחם מלא, או 80 גרם דגני בוקר מלאים בלי תוספת סוכר.'],shk=['בוקר','שקשוקה מ־3 ביצים, 3 פרוסות לחם מלא, 2 כפות טחינה וסלט.',39],
+chk=t=>[t,'200 גרם חזה עוף, 130 גרם אורז יבש (בערך 2 כוסות מבושל), ירקות וכף שמן זית.',57],trk=['צהריים','קציצות מ־200 גרם הודו טחון, 400 גרם תפוחי אדמה, ירקות מבושלים וכף שמן זית.',50],sal=['צהריים','200 גרם סלמון בתנור, 400 גרם תפוחי אדמה, סלט וחצי כף שמן זית.',50],
+shake=['סביב האימון','שייק: מנת אבקת חלבון, כוס חלב (250 מ״ל) ובננה. בהמשך היום תפוח וחופן שקדים (30 גרם). בלי אבקה: גביע יוגורט חלבון במקום השייק.',40],fru=['ביניים','תפוח וחופן שקדים (30 גרם).',7],
+tuna=['ערב','קופסת טונה במים, 3 פרוסות לחם מלא, 2 כפות טחינה וסלט גדול.',47],cot=['ערב','גביע קוטג׳ (250 גרם), 2 ביצים קשות, 2 פרוסות לחם מלא וסלט עם כף שמן זית.',50],lent=['ערב','מרק מ־80 גרם עדשים יבשות עם ירקות וכף שמן זית, 2 פרוסות לחם מלא וגביע יוגורט חלבון.',49,'במקום עדשים: קופסת טונה במים בסלט, או קופסת שעועית או חומוס מסוננת במרק.'];
+const MENU=[[eggs,chk('צהריים'),shake,tuna],[oat,chk('צהריים'),fru,cot],[eggs,trk,shake,lent],[oat,trk,fru,tuna],[eggs,chk('צהריים'),shake,cot],[oat,sal,fru,chk('ערב')],[shk,chk('צהריים'),fru,lent]];
+const eg2=['בוקר','חביתה מ־2 ביצים, 125 גרם קוטג׳, 2 פרוסות לחם מלא וסלט ירקות.',36],oa2=['בוקר','גביע יוגורט חלבון, 50 גרם שיבולת שועל, בננה וכמה שקדים (10 גרם).',30,'במקום שיבולת שועל: 2 פרוסות לחם מלא, או 50 גרם דגני בוקר מלאים בלי תוספת סוכר.'],sk2=['בוקר','שקשוקה מ־2 ביצים, 2 פרוסות לחם מלא, כף טחינה וסלט.',26],
+ch2=t=>[t,'150 גרם חזה עוף, 80 גרם אורז יבש (בערך כוס ורבע מבושל), ירקות וכף שמן זית.',42],tr2=['צהריים','קציצות מ־150 גרם הודו טחון, 250 גרם תפוחי אדמה, ירקות מבושלים וכף שמן זית.',38],sa2=['צהריים','150 גרם סלמון בתנור, 250 גרם תפוחי אדמה, סלט וחצי כף שמן זית.',38],
+sh2=['סביב האימון','שייק: מנת אבקת חלבון, כוס חלב (250 מ״ל) ובננה. בהמשך היום תפוח וכמה שקדים (20 גרם). בלי אבקה: גביע יוגורט חלבון במקום השייק.',38],fr2=['ביניים','תפוח וכמה שקדים (20 גרם).',5],
+tu2=['ערב','קופסת טונה במים, 2 פרוסות לחם מלא, כף טחינה וסלט גדול.',40],co2=['ערב','גביע קוטג׳ (250 גרם), ביצה קשה, 2 פרוסות לחם מלא וסלט עם חצי כף שמן זית.',44],le2=['ערב','מרק מ־60 גרם עדשים יבשות עם ירקות וכף שמן זית, 2 פרוסות לחם מלא וגביע יוגורט חלבון.',44,lent[3]];
+const MENW=[[eg2,ch2('צהריים'),sh2,tu2],[oa2,ch2('צהריים'),fr2,co2],[eg2,tr2,sh2,le2],[oa2,tr2,fr2,tu2],[eg2,ch2('צהריים'),sh2,co2],[oa2,sa2,fr2,ch2('ערב')],[sk2,ch2('צהריים'),fr2,le2]];
+// כמויות לשבוע: [היא, שניהם]. הכמות שלו ברשימה עצמה
+const QW={chk:['750 גרם','1.75 ק״ג'],trk:['300 גרם','700 גרם'],sal:['150 גרם','350 גרם'],tuna:['2 קופסאות','4 קופסאות'],egg:['10','26'],len:['120 גרם','280 גרם'],cot:['4 גביעים של 250 גרם','7 גביעים של 250 גרם'],yog:['5 גביעים','10 גביעים'],milk:['1 ליטר','2 ליטר'],veg:['בערך 4.5 ק״ג','בערך 8.5 ק״ג'],pot:['750 גרם','2 ק״ג'],ban:['6','12'],app:['7','14'],bread:['20 פרוסות','46 פרוסות'],rice:['400 גרם','1 ק״ג'],oat:['150 גרם','400 גרם'],alm:['170 גרם','440 גרם'],tah:['45 גרם','135 גרם'],oil:['180 מ״ל','380 מ״ל'],whey:['3 מנות בשבוע','6 מנות בשבוע'],cre:['3 עד 5 גרם ביום','3 עד 5 גרם ביום לכל אחד']};
+const BUY=[['חלבון',[['chk','חזה עוף','1 ק״ג'],['trk','הודו טחון','400 גרם'],['sal','פילה סלמון','200 גרם'],['tuna','טונה במים','2 קופסאות'],['egg','ביצים','16'],['len','עדשים יבשות, או קופסאות טונה, שעועית או חומוס','160 גרם']]],
+['מקרר',[['cot','קוטג׳ 5%','4 גביעים של 250 גרם'],['yog','יוגורט חלבון','5 גביעים'],['milk','חלב','1 ליטר']]],
+['ירקות ופירות',[['veg','ירקות לסלט ולבישול','בערך 4.5 ק״ג'],['pot','תפוחי אדמה','1.2 ק״ג'],['ban','בננות','6'],['app','תפוחים','7'],['lem','לימון, שום ובצל','לפי הטעם']]],
+['מזווה',[['bread','לחם מלא פרוס','26 פרוסות'],['rice','אורז','650 גרם'],['oat','שיבולת שועל, או לחם מלא או דגנים מלאים לפי התפריט','240 גרם'],['alm','שקדים','270 גרם'],['tah','טחינה גולמית','90 גרם'],['oil','שמן זית','200 מ״ל'],['spi','תבלינים','לפי הטעם']]],
+['לא חובה',[['whey','אבקת חלבון','3 מנות בשבוע'],['cre','קריאטין מונוהידרט','3 עד 5 גרם ביום']]]];
+// תרגיל: שרירים, [שם בחדר כושר, הסבר], [שם בבית, הסבר], יחידה
+const E={
+press:[['chest','tri','sh'],['לחיצת חזה במכונה','כוון את הכיסא כך שהידיות בגובה אמצע החזה. דחוף קדימה בנשיפה וחזור לאט.'],['לחיצת חזה על ספסל משופע','כוון את המשענת לחצי שכיבה. החזק את המשקולות לרוחב, כפות הידיים פונות קדימה. דחוף את המשקולות מצידי החזה למעלה, עד ידיים כמעט ישרות, והורד לאט.','4.5 ק״ג בכל יד']],
+ohp:[['sh','tri'],['לחיצת כתפיים במכונה','גב צמוד למשענת. דחוף למעלה בלי לנעול מרפקים ובלי לקשת את הגב.'],['לחיצת כתפיים בישיבה','משענת כמעט זקופה, גב צמוד. דחוף מגובה הכתפיים למעלה בלי לקשת את הגב.','3.5 ק״ג בכל יד']],
+fly:[['chest'],['פרפר במכונה','מרפקים מעט כפופים. קרב את הידיים כאילו אתה מחבק חבית, וחזור בשליטה.'],['פרפר על ספסל משופע','משענת בחצי שכיבה, מרפקים מעט כפופים. פתח לצדדים עד מתיחה קלה וקרב כאילו אתה מחבק חבית.','2.5 ק״ג בכל יד']],
+tri:[['tri'],['פשיטת מרפקים בכבל','מרפקים צמודים לגוף. דחוף את הידית למטה עד יד ישרה, בלי להזיז כתפיים.'],['פשיטת מרפק לאחור','הישען ביד אחת על הספסל, גב ישר. מרפק צמוד לגוף, יישר את היד לאחור. כל צד בנפרד.','2.5 ק״ג']],
+row:[['lat','trap','bi'],['חתירה בישיבה','חזה זקוף. משוך את הידית אל הבטן וקרב את השכמות זו לזו.'],['חתירה ביד אחת','הישען ביד אחת על הספסל, גב ישר. משוך את המשקולת אל המותן והורד לאט. כל צד בנפרד.','4.5 ק״ג']],
+squat:[['quad','glu'],['לחיצת רגליים במכונה','כפות רגליים ברוחב הכתפיים. רד רק כל עוד הגב התחתון נשאר צמוד למשענת.'],['קימה מהספסל','שב על קצה הספסל בצד המושב, כפות רגליים על הרצפה. קום דרך העקבים ושב לאט. כשזה קל, החזק משקולת אחת צמוד לחזה.','בלי משקל']],
+kick:[['glu','ham'],['פשיטת ירך לאחור בעמידה','אחוז במשהו יציב. דחוף רגל ישרה לאחור בלי לקשת את הגב וחזור לאט. כל רגל בנפרד. אפשר גם במכונת ישבן בעמידה.'],['פשיטת ירך לאחור בעמידה','הנח ידיים על הקיר. דחוף רגל ישרה לאחור בלי לקשת את הגב וחזור לאט. כל רגל בנפרד.','בלי משקל']],
+ham:[['ham'],['כפיפת ברכיים במכונה','כוון את הכרית מעל העקב. כופף לאט וחזור לאט עוד יותר.'],['הטיית אגן עם משקולות','משקולות קרוב לרגליים, ברכיים רכות. דחוף את הישבן לאחור בגב ישר, עד מתיחה מאחור, וחזור.','4.5 ק״ג בכל יד']],
+calf:[['calf'],['עליות תאומים','אחוז במשהו יציב. עלה על קצות האצבעות, עצור שנייה ורד לאט.'],['עליות תאומים','הנח ידיים על הקיר. עלה על קצות האצבעות, עצור שנייה ורד לאט.','בלי משקל']],
+pallof:[['abs','ob'],['לחיצת כבל בעמידה','הכבל בגובה החזה והמכונה לצידך. דחוף את הידית מהחזה ישר קדימה, עצור 2 שניות וחזור. אל תיתן לגוף להסתובב. כל צד בנפרד.'],['הרמת ברך בעמידה','הנח יד על הקיר ועמוד זקוף. כווץ בטן, הרם ברך לאט עד גובה נוח, עצור 2 שניות והורד. כל רגל בנפרד.','בלי משקל'],['abs','quad']],
+pull:[['lat','bi'],['משיכת פולי עליון','משוך את המוט אל החזה העליון, לא מאחורי הראש. כתפיים למטה, בלי להתנדנד.'],['הרמת כתפיים עם משקולות','עמוד זקוף, משקולות לצידי הגוף. הרם כתפיים ישר למעלה לכיוון האוזניים, עצור שנייה והורד לאט.','4.5 ק״ג בכל יד'],['trap']],
+curl:[['bi','fa'],['כפיפת מרפקים עם משקולות','מרפקים צמודים לגוף. הרם בלי להתנדנד והורד לאט. קודם סט חימום של 10 חזרות עם 4.5 ק״ג. אפשר גם באחיזת פטישים, כפות הידיים זו מול זו.','בערך 8 ק״ג בכל יד'],['כפיפת מרפקים','משקולת בכל יד, מרפקים צמודים לגוף. הרם בלי להתנדנד והורד לאט. קודם סט חימום של 10 חזרות עם 4.5 ק״ג. אפשר גם באחיזת פטישים, כפות הידיים זו מול זו.','בערך 8 ק״ג בכל יד']]};
+E.wallp=[E.press[0],E.press[1],['שכיבות סמיכה מול הקיר','ידיים על הקיר בגובה החזה, גוף ישר מהראש עד העקבים. כופף מרפקים, קרב את החזה לקיר ודחוף חזרה. ככל שהרגליים קרובות לקיר, קל יותר.']];
+{const c=['קימה מכיסא','כיסא יציב צמוד לקיר, עדיף גבוה. קום דרך העקבים ושב לאט. מותר להיעזר בידיים.','בלי משקל'];E.chair=[['quad','glu'],c,c]}
+{const a=['סקוואט רחב לכיסא','רגליים רחבות מהכתפיים, כפות מעט החוצה, כיסא יציב מאחור. רד לאט עד נגיעה בכיסא וקום דרך העקבים, ברכיים בכיוון האצבעות. כשזה קל, החזק משקולת צמוד לחזה.','בלי משקל'],b=['הרמת רגל לצד בעמידה','אחוז במשענת של כיסא יציב. הרם רגל ישרה לצד בלי להטות את הגוף, עצור שנייה והורד לאט. כל רגל בנפרד.','בלי משקל'],c=['הרחקת ידיים לצדדים','משקולת בכל יד, מרפקים מעט כפופים. הרם לצדדים עד גובה הכתפיים והורד לאט. אם 2.5 ק״ג כבד, עשה בלי משקל.','2.5 ק״ג בכל יד'];
+E.sumo=[['quad','glu'],a,a];E.abd=[['glu'],b,b];E.latr=[['sh'],c,c]}
+// התוכנית שלה: משקלי התחלה [חדר כושר, בית] והסבר חלופי
+const EW={row:['','2.5 ק״ג'],ohp:['','2.5 ק״ג בכל יד'],tri:['','2.5 ק״ג'],ham:['','2.5 ק״ג בכל יד'],curl:['2.5 ק״ג בכל יד','2.5 ק״ג בכל יד','מרפקים צמודים לגוף. הרם בלי להתנדנד והורד לאט.']};
+const DY=[
+{s:'א',k:'כוח',t:'חזה, כתפיים ויד אחורית',d:'אימון דחיפה של כ־45 דקות. בסוף תרגיל אחד לגב ואחד לרגליים, כדי שכל שריר גדול יעבוד יותר מפעם בשבוע.',on:['chest','sh','tri'],e:['press','ohp','fly','tri','row','squat']},
+{s:'ב',k:'הליכה',c:1},
+{s:'ג',k:'כוח',t:'רגליים, ישבן ובטן',d:'אימון של כ־45 דקות לשרירים הכי גדולים בגוף. בלי קפיצות, כדי לשמור על הברכיים.',on:['quad','abs','glu','ham','calf'],e:['squat','kick','ham','calf','pallof','press']},
+{s:'ד',k:'הליכה',c:1},
+{s:'ה',k:'כוח',t:'גב, יד קדמית ובטן',d:'אימון משיכה של כ־45 דקות. עוזר ליציבה, במיוחד אם אתה יושב הרבה.',on:['bi','abs','ob','lat','trap'],e:['pull','row','curl','pallof','squat','ohp'],eh:['row','pull','curl','pallof','squat','ohp']},
+{s:'ו',k:'הליכה',c:1},
+{s:'ש',k:'מנוחה',t:'יום מנוחה',d:'השרירים מתחזקים בזמן המנוחה. שינה טובה וקצת תנועה קלה מספיקות היום.',on:[]}];
+const wk=s=>({s,k:'הליכה',c:1}),DW=[
+{s:'א',k:'כוח',t:'ישבן, רגליים וחיזוק הגב',d:'אימון של כ־35 דקות עם דגש על הישבן והירכיים, בלי קפיצות ובלי רצפה.',on:['quad','chest','glu','ham','lat'],e:['sumo','kick','abd','row','wallp']},wk('ב'),
+{s:'ג',k:'כוח',t:'בטן, ידיים וכתפיים',d:'אימון של כ־35 דקות לבטן חזקה ולחיזוק הידיים, במשקל קל.',on:['abs','sh','chest','tri','calf'],e:['wallp','latr','tri','pallof','calf']},wk('ד'),
+{s:'ה',k:'כוח',t:'ישבן, ירך אחורית ובטן',d:'אימון של כ־35 דקות. מחזק את האגן והגב התחתון ועוזר ליציבה.',on:['quad','abs','glu','ham','lat'],e:['sumo','ham','abd','row','pallof']},wk('ו'),
+{s:'ש',k:'מנוחה',t:'יום מנוחה',d:'השרירים מתחזקים בזמן המנוחה. שינה טובה וקצת תנועה קלה מספיקות היום.',on:[]}];
+const SW=[['1 עד 2',2,'8',10],['3 עד 4',2,'10',15],['5 עד 8',3,'10',25]];
+let D=DY;
+const ST=[['1 עד 2',2,'10',15,'15'],['3 עד 4',3,'10',25,'20'],['5 עד 8',3,'10 עד 12',35,'30']];
+const FULL=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+const now=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const NM0=['הוא','היא'],NM=[...NM0],KEY=['workout','workout-2'];
+let st,chosen=false;
+const load=w=>{who=w;D=w?DW:DY;st={buy:{},two:0,still:matchMedia('(prefers-reduced-motion:reduce)').matches,place:w,stage:0,done:{},date:now()};
+try{Object.assign(st,JSON.parse(localStorage.getItem(KEY[w])||'{}'))}catch(e){}if(st.date!==now()){st.done={};st.date=now()}};
+load(0);
+try{const a=JSON.parse(localStorage.getItem('workout-names')||'[]');NM0.forEach((n,i)=>{if(typeof a[i]==='string'&&a[i].trim())NM[i]=a[i].trim().slice(0,14)})}catch(e){}
+let day=new Date().getDay();
+const save=()=>{try{localStorage.setItem(KEY[who],JSON.stringify(st))}catch(e){}};
+const seg=(id,a,v)=>$(id).innerHTML=a.map((x,i)=>`<button data-i="${i}" aria-pressed="${i===v}">${x}</button>`).join('');
+const FEM={"אחוז": "אחזי", "דחוף": "דחפי", "ודחוף": "ודחפי", "החזק": "החזיקי", "החלף": "החליפי", "הישען": "הישעני", "הנח": "הניחי", "העלה": "העלי", "הפעל": "הפעילי", "הרם": "הרימי", "השאר": "השאירי", "והשאר": "והשאירי", "התחל": "התחילי", "התקשר": "התקשרי", "הוסף": "הוסיפי", "והזז": "והזיזי", "והורד": "והורידי", "וחזור": "וחזרי", "ועמוד": "ועמדי", "ושב": "ושבי", "ודא": "ודאי", "ורד": "ורדי", "ובדוק": "ובדקי", "חבר": "חברי", "חפש": "חפשי", "כוון": "כווני", "כווץ": "כווצי", "כופף": "כופפי", "משוך": "משכי", "סמן": "סמני", "עצור": "עצרי", "עשה": "עשי", "עמוד": "עמדי", "עבור": "עברי", "פתח": "פתחי", "קום": "קומי", "וקום": "וקומי", "קנה": "קני", "וקרב": "וקרבי", "קרב": "קרבי", "רד": "רדי", "שב": "שבי", "שים": "שימי", "שתה": "שתי", "תבשל": "תבשלי", "תיתן": "תיתני", "תמשיך": "תמשיכי", "בקש": "בקשי", "בחר": "בחרי", "עלה": "עלי", "יישר": "יישרי", "מתאמן": "מתאמנת", "מדבר": "מדברת", "מרגיש": "מרגישה", "עומד": "עומדת", "יושב": "יושבת", "רעב": "רעבה", "שבע": "שבעה", "אתה": "את", "שאתה": "שאת", "ספר": "ספרי"};
+const PH=[['כריך מ־3 פרוסות','כריך מ־2 פרוסות'],['אתה יכול','את יכולה'],['שאתה לוקח','שאת לוקחת'],['עמוד זקוף','עמדי זקופה'],['כבד, עשה','כבד, עשי'],['ועמוד זקוף','ועמדי זקופה'],['ארבעת התרגילים','שלושת התרגילים']];
+const org=new WeakMap(),gend=()=>{const w=document.createTreeWalker(document.body,4);let n;while(n=w.nextNode()){const p=n.parentNode;if(/SCRIPT|STYLE/.test(p.tagName)||p.closest('[data-w="1"]'))continue;
+if(!org.has(n)){if(!who)continue;org.set(n,n.data)}let t=org.get(n);if(who){for(const [a,b] of PH)t=t.replaceAll(a,b);t=t.replace(/[א-ת]+/g,q=>Object.hasOwn(FEM,q)?FEM[q]:q)}if(n.data!==t)n.data=t}};
+const drawBuy=()=>{seg('two',['רק לי','לשנינו'],st.two?1:0);$('buy').innerHTML=BUY.map(([t,a])=>`<div><span class="pic">${scene(BP[t])}</span><h3>${t}</h3>${a.map(([k,n,q])=>`<label><input type="checkbox" id="b-${k}" data-b="${k}" ${st.buy[k]?'checked':''}><span>${n}</span><b>${!QW[k]?q:st.two?QW[k][1]:who?QW[k][0]:q}</b></label>`).join('')}</div>`).join('');gend()};
+const draw=()=>{const d=D[day],g=(who?SW:ST)[st.stage],mn=(who?MENW:MENU)[day];
+$('ft').textContent='מה אוכלים ב'+(day===6?'שבת':'יום '+FULL[day]);
+$('fs').textContent=`בערך ${mn.reduce((a,m)=>a+m[2],0)} גרם חלבון ביום. בחירת יום אחר בראש העמוד מחליפה גם את התפריט.`;
+$('tf').textContent='האוכל של היום, '+(day===6?'שבת':'יום '+FULL[day]);
+$('tmeals').innerHTML=mn.map((m,i)=>`<a href="#food"><span class="pic">${scene(MP[day][i])}</span>${m[0]}<small>${MN[MP[day][i]]}</small></a>`).join('');
+$('meals').innerHTML=mn.map((m,i)=>`<li><span class="pic">${scene(MP[day][i])}</span><h3>${m[0]}</h3><b>${m[2]}<small>גרם חלבון</small></b><p>${m[1]}${m[3]?`<br><strong>${m[3]}</strong>`:''}</p></li>`).join('');
+document.querySelectorAll('.days').forEach(q=>q.innerHTML=D.map((x,i)=>`<button data-i="${i}" aria-pressed="${i===day}" aria-label="יום ${FULL[i]}, ${x.k}">${x.s}<small>${x.k}</small></button>`).join(''));
+seg('place',['חדר כושר','בית'],st.place);seg('stage',(who?SW:ST).map(x=>x[0]),st.stage);
+const on=d.c?['quad','shin','glu','ham','calf']:d.on;
+$('dt').textContent=(day===6?'':'יום '+FULL[day]+': ')+(d.c?`הליכה של ${g[3]} דקות`:d.t);
+$('dd').textContent=d.c?'הליכה במישור ללב, לריאות ולרגליים. בלי ריצה בשלב הזה, כדי לא להעמיס על הברכיים.':d.d;
+$('figs').innerHTML=[[F,'מלפנים'],[B,'מאחור']].map(([M,n])=>`<figure>${body(M,on)}<figcaption>${n}${names(M,on)?': '+names(M,on):''}</figcaption></figure>`).join('');
+$('rest').hidden=!d.e;$('rest').style.display=d.e?'':'none';
+$('lt').textContent=d.e?'התרגילים להיום':d.c?'מהלך ההליכה':'מה עושים היום';
+$('first').hidden=!(d.e&&!st.place&&!st.stage);$('firsth').hidden=!(d.e&&st.place&&!st.stage);$('cool').hidden=!d.e;$('tread').hidden=!(d.c&&st.place);
+$('ln').textContent=d.e?(st.place?`הציוד: משקולות מתכווננות, ${who?'כיסא יציב, ':''}ספסל וקיר פנוי. `:'')+'סמן עיגול ליד כל תרגיל שסיימת. הסימון מתאפס למחרת.':d.c?`${who?2:5} דקות קלות, ${g[3]-(who?4:10)} דקות בקצב מתון, ואז ${who?2:5} דקות קלות. אפשר לחלק לשני סיבובים קצרים.`:'אם הגוף תפוס, הליכה קצרה ונינוחה או מתיחות עדינות יעזרו. אין צורך להשלים אימונים שפספסת.';
+$('list').innerHTML=((st.place&&d.eh)||d.e||[]).map((k,n)=>{const x=E[k],o=who&&EW[k];let v=x[1+st.place];if(o)v=[v[0],o[2]||v[1],o[st.place]];const m=st.place&&x[3]||x[0],id=day+k,M=F[m[0]]?F:B;
+const r=`${g[1]} סטים, ${g[2]} חזרות`;
+return `<li class="${st.done[id]?'on':''}">${body(M,m)}<div><h3>${n+1}. ${v[0]}</h3><strong>${r}</strong>${v[2]?`<p><b>להתחלה: ${v[2]}</b></p>`:''}<p>${v[1]}</p><p class="m">${m.map(q=>N[q]).join(', ')}</p>${`<a href="https://www.google.com/search?udm=2&q=${encodeURIComponent((st.place?HQ:Q)[k])}" target="_blank" rel="noopener">צילומים של התרגיל</a>`}</div><input type="checkbox" id="c${id}" data-k="${id}" aria-label="סיימתי: ${v[0]}" ${st.done[id]?'checked':''}>${move(k)}</li>`}).join('')||(d.c?`<li>${move('walk')}</li>`:'');
+$('anim').hidden=!d.e&&!d.c;$('anim').textContent=st.still?'הפעל אנימציה':'עצור אנימציה';$('ttl').textContent=NM[who]===NM0[who]?['התוכנית שלו','התוכנית שלה'][who]:'התוכנית של '+NM[who];gend()};
+const pick=(id,f)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;f(i);save();draw();$(id).children[i].focus()});
+document.querySelectorAll('.days').forEach(q=>q.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;day=+b.dataset.i;draw();q.children[day].focus()}));pick('place',i=>st.place=i);pick('stage',i=>st.stage=i);
+$('list').addEventListener('change',e=>{const n=e.target;if(st.date!==now()){st.done={};st.date=now()}st.done[n.dataset.k]=n.checked;n.closest('li').classList.toggle('on',n.checked);save()});
+$('anim').addEventListener('click',()=>{st.still=!st.still;save();draw()});
+$('buy').addEventListener('change',e=>{st.buy[e.target.dataset.b]=e.target.checked;save()});
+pick('two',i=>{st.two=i;drawBuy()});
+const drawPair=()=>{$('pair').innerHTML=NM.map((n,i)=>`<button data-i="${i}">${body(F,['chest','sh','abs','quad','bi'],i)}<span></span></button>`).join('');$('pair').querySelectorAll('span').forEach((q,i)=>q.textContent=NM[i])};
+drawPair();
+$('ren').addEventListener('click',()=>{const f=$('names');f.hidden=!f.hidden;if(!f.hidden){NM.forEach((n,i)=>$('name'+i).value=n===NM0[i]?'':n);$('name0').focus()}});
+$('names').addEventListener('submit',e=>{e.preventDefault();NM0.forEach((n,i)=>NM[i]=$('name'+i).value.trim()||n);try{localStorage.setItem('workout-names',JSON.stringify(NM.map((n,i)=>n===NM0[i]?'':n)))}catch(x){}
+$('names').hidden=true;drawPair();$('ren').focus()});
+$('pair').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;load(+b.dataset.i);chosen=true;drawBuy();go();scrollTo(0,0)});
+$('swap').addEventListener('click',()=>{chosen=false;go()});
+$('clr').addEventListener('click',()=>{st.buy={};save();drawBuy()});
+drawBuy();
+let end=0,tm;const show=s=>$('clock').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+$('go').addEventListener('click',()=>{clearInterval(tm);if(end){end=0;show(90);$('go').textContent='התחל מנוחה';gend();return}
+end=Date.now()+90000;$('go').textContent='איפוס';tm=setInterval(()=>{const s=Math.max(0,Math.ceil((end-Date.now())/1000));show(s);if(!s){clearInterval(tm);end=0;$('go').textContent='מנוחה נוספת'}},250)});
+document.querySelectorAll('[data-s]').forEach(q=>q.innerHTML=scene(q.dataset.s));
+const VIEWS=['today','train','food','work','shop','supp','tips'];
+const go=first=>{const h=location.hash.slice(1),v=!chosen?'who':VIEWS.includes(h)?h:'today';$('bar').hidden=!chosen;
+document.querySelectorAll('[data-v]').forEach(q=>q.hidden=!q.dataset.v.split(' ').includes(v));document.querySelectorAll('[data-w]').forEach(q=>q.hidden=+q.dataset.w!==who);
+document.querySelectorAll('#bar a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+if(v==='today')day=new Date().getDay();draw();if(!first)scrollTo(0,0)};
+addEventListener('hashchange',()=>go());go(true);requestAnimationFrame(tick);
+}</script></body></html>
