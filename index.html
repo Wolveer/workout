@@ -89,8 +89,10 @@ ol{list-style:none;margin:0;padding:0}
 #list a{color:inherit;display:inline-block;padding:8px 0;font-weight:500}
 #first,#firsth,#tread{background:var(--day);color:var(--dink);border-radius:10px;padding:18px;margin-bottom:22px}#first p,#firsth p,#tread p{margin-top:8px}#cool{border-top:1px solid color-mix(in srgb,var(--ink) 20%,transparent);padding-top:16px}
 .on h3{text-decoration:line-through}
+.wo{background:var(--soft);border-radius:14px;padding:16px;margin:0 0 26px}#wo2{margin:24px 0 0}.wo[hidden]{display:none}.wo .go{margin:0;width:100%;min-height:54px;font-size:18px}.wo .sub{background:none;text-decoration:underline;padding:0 8px;margin-top:6px}.wo .big{font:400 40px/1.1 "Secular One",Arial;direction:ltr;display:block;text-align:center;margin:4px 0 14px}.wo h3{margin:0 0 6px}.wo p{margin:4px 0}.wo ul{list-style:none;padding:0;margin:8px 0}.wo li{padding:8px 0;border-top:1px solid color-mix(in srgb,var(--ink) 20%,transparent)}.up{font-weight:700;color:light-dark(#2f7d32,#9be39e)}
+#hist{margin-top:28px}#hist details{border-top:1px solid color-mix(in srgb,var(--ink) 20%,transparent);padding:4px 0}#hist summary{min-height:44px;padding:10px 0;box-sizing:border-box;cursor:pointer;font-weight:500}#hist details p{margin:0 0 6px}#hist .sub{background:none;text-decoration:underline;padding:0 8px}
 #rest{position:fixed;inset:auto 0 var(--bh,70px);z-index:5;display:flex;align-items:center;gap:10px;background:var(--card);color:var(--dink);border-top:3px solid var(--track);padding:8px 16px;box-sizing:border-box;min-height:66px}#rest[hidden],#rest [hidden]{display:none}
-#rest button{background:var(--track);color:#fff;border-radius:8px;padding:0 14px;height:48px;white-space:nowrap;flex:none}#rest #more{background:var(--tint);color:var(--tinti)}#clock{font:400 32px "Secular One",Arial;min-width:2.4em;direction:ltr;text-align:center}#rsay{font-weight:700;line-height:1.25}
+#rest button{background:var(--track);color:#fff;border-radius:8px;padding:0 14px;height:48px;white-space:nowrap;flex:none}#rest #wgo{background:var(--sun);color:#2a100b;font-weight:700}@media(max-width:380px){#rest{padding:8px 10px;gap:8px}#rest button{padding:0 10px}}#rest #more{background:var(--tint);color:var(--tinti)}#clock{font:400 32px "Secular One",Arial;min-width:2.4em;direction:ltr;text-align:center}#rsay{font-weight:700;line-height:1.25}
 #rest.run{background:light-dark(#fbe0d6,#5a2a1f)}#rest.end{background:var(--sun);color:#2a100b}
 @media (prefers-reduced-motion:no-preference){#rest.end{animation:rb .5s 8 alternate}@keyframes rb{to{background:#fff}}}
 body.rs{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}html{scroll-padding-bottom:160px}
@@ -98,6 +100,7 @@ body.rs{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}html{scroll
 @media(min-width:860px){#list{grid-template-columns:1fr 1fr}}
 </style>
 <main class="band" data-v="train"><div class="ctl"><div><b>איפה אתה מתאמן?</b><div class="seg" id="place"></div></div><div><b>באיזה שבוע אתה?</b><div class="seg" id="stage"></div></div></div>
+<section id="wo" class="wo" hidden></section>
 <h2 id="lt" style="margin-bottom:10px"></h2><p id="ln" style="margin-bottom:20px"></p>
 <section id="first" hidden><h3>האימון הראשון שלך בחדר כושר</h3>
 <p><b>לפני:</b> 5 דקות הליכה קלה על המסילון, ואז סט אחד קל מהתרגיל הראשון.</p>
@@ -115,6 +118,8 @@ body.rs{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}html{scroll
 <button id="anim"></button>
 <ol id="list"></ol>
 <p id="cool" hidden><b>לסיום:</b> 3 דקות הליכה איטית, עד שהנשימה נרגעת.<span data-w="1"><br><b>רצפת אגן, דקה בישיבה:</b> כווצי כאילו את עוצרת שתן, החזיקי 5 שניות והרפי 5 שניות, 8 פעמים. נשמי כרגיל. אם זה כואב, דלגי ודברי עם פיזיותרפיסטית של רצפת האגן.</span></p>
+<section id="wo2" class="wo" hidden></section>
+<section id="hist" hidden></section>
 </main>
 <style>
 #meals{display:grid;gap:18px;margin:20px 0}#meals li{background:var(--card);border-radius:14px;padding:12px 14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-content:start}
@@ -178,7 +183,7 @@ body.rs{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}html{scroll
 <div><span class="pic" data-s="cal"></span><h3>פספסת יום?</h3><p>פשוט תמשיך לאימון הבא. השאר לפחות יום אחד בין שני אימוני כוח.</p></div>
 </div></section>
 <section class="band stop" data-v="train tips"><h2>לפני שמתחילים</h2><p>אם לא התאמנת תקופה ארוכה, כדאי לקבוע בדיקה אצל רופא המשפחה לפני האימון הראשון. זה חשוב במיוחד אם יש לך לחץ דם גבוה, סוכרת, בעיית לב, כאבים במפרקים או תרופות קבועות.</p><p data-w="1"><b>היריון:</b> אם את בהיריון, מתכננת היריון, מניקה או אחרי לידה, דברי עם רופא לפני שמתחילים את האימונים, את התפריט או תוספים.</p><p><b>עצור מיד</b> אם מופיעים כאב או לחץ בחזה, סחרחורת, או קוצר נשימה חריג. אם זה לא חולף תוך כמה דקות, או שאתה מרגיש שאתה עומד להתעלף, התקשר למד״א, 101. בכאב חזק בחזה מתקשרים מיד.</p></section>
-<div id="rest" role="group" aria-label="שעון מנוחה" hidden><span id="clock">1:30</span><button id="go">התחל מנוחה</button><button id="more" hidden>עוד 30 שנ׳</button><span id="rsay" role="status"></span></div><nav id="bar" aria-label="ניווט"><a href="#today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11L12 4L21 11M6 9V20H18V9"/></svg>היום</a><a href="#train"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V15M6 6V18M18 6V18M21 9V15M6 12H18"/></svg>אימון</a><a href="#food"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12H21A9 9 0 0 1 3 12ZM8 8C6 6 10 5 8 3M14 8C12 6 16 5 14 3"/></svg>תפריט</a><a href="#shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4H6L8.5 15H18.5L21 7H7M10 19.5V20M17 19.5V20"/></svg>קניות</a><a href="#work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8H21V20H3ZM9 8V5H15V8M3 13H21"/></svg>עבודה</a></nav>
+<div id="rest" role="group" aria-label="שעון מנוחה" hidden><span id="clock">1:30</span><button id="go">התחל מנוחה</button><button id="wgo" hidden>התחלת אימון</button><button id="more" hidden>עוד 30 שנ׳</button><span id="rsay" role="status"></span></div><nav id="bar" aria-label="ניווט"><a href="#today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11L12 4L21 11M6 9V20H18V9"/></svg>היום</a><a href="#train"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V15M6 6V18M18 6V18M21 9V15M6 12H18"/></svg>אימון</a><a href="#food"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12H21A9 9 0 0 1 3 12ZM8 8C6 6 10 5 8 3M14 8C12 6 16 5 14 3"/></svg>תפריט</a><a href="#shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4H6L8.5 15H18.5L21 7H7M10 19.5V20M17 19.5V20"/></svg>קניות</a><a href="#work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8H21V20H3ZM9 8V5H15V8M3 13H21"/></svg>עבודה</a></nav>
 <script>{
 const $=i=>document.getElementById(i);
 let who=0;
@@ -524,9 +529,35 @@ if(!org.has(n)){if(!who)continue;org.set(n,n.data)}let t=org.get(n);if(who){for(
 const drawBuy=()=>{seg('two',['רק לי','לשנינו'],st.two?1:0);const {s,bags}=need(st.two?[0,1]:[who]),tick=(k,n,q)=>`<label><input type="checkbox" id="b-${k}" data-b="${k}" ${room.buy[k]?'checked':''}><span>${n}</span><b>${q}</b></label>`;
 const FXD={'*lem':['לימון, שום ובצל','לפי הטעם'],'*spi':['תבלינים','לפי הטעם'],'*cre':['קריאטין מונוהידרט',st.two?'3 עד 5 גרם ביום לכל אחד':'3 עד 5 גרם ביום']};
 $('buy').innerHTML=GR.map(([t,p,ks])=>{const L=ks.map(k=>{if(k[0]==='*')return tick(k.slice(1),...FXD[k]);if(!s[k])return '';if(bags[k])return tick(k,NU[k][2],Object.entries(bags[k]).map(([g,q])=>cnt(Math.ceil(q/g),'שקית','שקיות','אחת')+' של '+g+' גרם').join(', '));return tick(k,NU[k][2],qty(k,s[k]))}).join('');return L?`<div><span class="pic">${scene(p)}</span><h3>${t}</h3>${L}</div>`:''}).join('');gend()};
-let end=0,tm=0,fin=false,strong=false;
+let end=0,tm=0,fin=false,strong=false,sumI=null;
+// ===== אימון: התחלה, סיום והשוואה =====
+const hm=ms=>{const q=Math.max(0,Math.floor(ms/1000)),h=Math.floor(q/3600),z=n=>String(n).padStart(2,'0');return (h?h+':'+z(Math.floor(q/60)%60):Math.floor(q/60))+':'+z(q%60)};
+const LONG=3*3600000,exL=(d,pl)=>((pl&&D[d].eh)||D[d].e||[]),exN=(k,pl)=>E[k][1+pl][0];
+const dName=d=>d===6?'שבת':'יום '+FULL[d],sDate=x=>x.split('-').slice(1).reverse().map(Number).join('.'),kindOf=x=>D[x.day].c?'הליכה':D[x.day].t;
+const snap=(x)=>{x.kg={};x.dn=0;const L=exL(x.day,x.pl);x.n=L.length;for(const k of L)if(st.done[x.day+k])x.dn++;for(const k of L){const q=k+x.pl,e=(st.kd||{})[q];if(st.kg[q]&&(!x.dn||st.done[x.day+k]||e&&e.d===now()))x.kg[k]=st.kg[q]}return x};
+const resnap=()=>{const x=(st.ss||[]).slice(-1)[0];if(x&&!st.run&&x.d===isoD(new Date())&&st.date===now()){snap(x);save();const o=[...document.querySelectorAll('#hist details[open]')].map(q=>q.dataset.i);woUI();o.forEach(i=>{const q=document.querySelector(`#hist details[data-i="${i}"]`);if(q)q.open=true})}};
+const prevOf=i=>{const x=st.ss[i];for(let j=i-1;j>=0;j--)if(st.ss[j].day===x.day&&st.ss[j].pl===x.pl)return st.ss[j];return null};
+const mins=m=>m==null?'בלי זמן':m===1?'דקה אחת':m+' דקות';
+const kgL=i=>{const x=st.ss[i],p=(k)=>{for(let j=i-1;j>=0;j--)if(st.ss[j].pl===x.pl&&st.ss[j].kg[k])return st.ss[j].kg[k];return 0};
+return Object.keys(x.kg).map(k=>{const v=x.kg[k],o=p(k),f=Math.round((v-o)*10)/10;return `<li>${exN(k,x.pl)}: <b>${v} ק״ג</b>${o?f>0?`<br><span class="up">עלייה של ${f} ק״ג, קודם ${o}</span>`:f<0?`<br>ירידה של ${-f} ק״ג, קודם ${o}`:'<br>כמו בפעם הקודמת':''}</li>`}).join('')};
+const cmpT=i=>{const x=st.ss[i],p=prevOf(i);if(!p||p.m==null||x.m==null)return '';const f=x.m-p.m;return `באימון הקודם מהסוג הזה (${sDate(p.d)}): ${mins(p.m)}${f?`, היום ${f>0?'ארוך':'קצר'} ב־${Math.abs(f)===1?'דקה':Math.abs(f)+' דקות'}`:', אותו זמן'}.`};
+const woUI=()=>{const d=D[day],R=st.run,S=st.ss||[],act=!!(d.e||d.c);let a='',b='';
+if(R){const L=Date.now()-R.t>LONG,on=`<h3>${L?'האימון עדיין פתוח':'האימון התחיל'}</h3><p>${dName(R.day)}: ${kindOf(R)}</p>`;
+a=on+(L?`<p>עברו יותר מ־3 שעות, כנראה הסיום לא נלחץ. האימון יישמר בלי זמן, כדי לא לקלקל את ההשוואה.</p>`:`<span class="big" data-el>${hm(Date.now()-R.t)}</span>`)+`<button class="go" data-wo="end">סיום אימון</button><button class="sub" data-wo="cancel">ביטול בלי לשמור</button>`;b=`<button class="go" data-wo="end">סיום אימון</button>`}
+else if(sumI!=null&&S[sumI]){const x=S[sumI],k=kgL(sumI),c=cmpT(sumI);
+a=`<h3>האימון נשמר</h3><p><b>${mins(x.m)}</b>${x.n?`, ${x.dn} מתוך ${x.n} תרגילים סומנו`:''}</p>${c?`<p>${c}</p>`:''}${k?`<ul>${k}</ul>`:x.n?'<p>לא נרשמו משקלים. אפשר להוסיף אותם עכשיו ליד כל תרגיל, והם יישמרו באימון הזה.</p>':''}<p><b>אחרי האימון:</b> מים, וארוחת הערב שבתפריט תוך שעה־שעתיים. אין צורך בתוסף או בעוד משקה חלבון.</p><button class="go" data-wo="ok">סגירה</button><button class="sub" data-wo="undo">סיימתי בטעות, להמשיך את האימון</button>`}
+else if(act)a=`<button class="go" data-wo="start">התחלת אימון</button><p>סופר את הזמן ושומר אותו עם המשקלים, להשוואה בפעם הבאה.</p>`;
+$('wo').innerHTML=a;$('wo').hidden=!a;$('wo2').innerHTML=b;$('wo2').hidden=!b;
+$('hist').hidden=!S.length;$('hist').innerHTML=S.length?'<h2>האימונים שלי</h2>'+S.map((x,i)=>i).slice(-20).reverse().map(i=>{const x=S[i],c=cmpT(i),k=kgL(i);return `<details class="wo-h" data-i="${i}"><summary>${sDate(x.d)}, ${kindOf(x)}: ${mins(x.m)}</summary><p>${x.pl?'בבית':'בחדר כושר'}${x.n?`, ${x.dn} מתוך ${x.n} תרגילים סומנו`:''}</p>${c?`<p>${c.replace('היום ','הפעם ')}</p>`:''}${k?`<ul style="padding-inline-start:18px">${k}</ul>`:''}<button class="sub" data-wo="del" data-i="${i}">מחיקה</button></details>`}).join(''):'';gend()};
+const woDo=(w,i)=>{if(w==='start'){st.run={t:Date.now(),day,pl:st.place};sumI=null}
+else if(w==='end'&&st.run){const R=st.run,q=Date.now()-R.t,t=new Date(R.t);st.ss=(st.ss||[]).concat(snap({d:isoD(t),t:R.t,m:q>LONG?null:Math.max(1,Math.round(q/60000)),day:R.day,pl:R.pl})).slice(-300);st.run=null;sumI=st.ss.length-1}
+else if(w==='cancel'){st.run=null}
+else if(w==='undo'){const x=st.ss.pop();st.run={t:x.t,day:x.day,pl:x.pl};sumI=null}
+else if(w==='ok')sumI=null;else if(w==='del'){st.ss.splice(i,1);sumI=null}
+save();woUI();restUI()};
+setInterval(()=>{if(!chosen||!st.run||document.hidden)return;const t=hm(Date.now()-st.run.t),q=document.querySelector('[data-el]');if(q)q.textContent=t;if(!end)$('rsay').textContent='אימון '+t},1000);
 const restUI=()=>{const v=(location.hash==='#train'&&strong||end)&&chosen,R=$('rest');R.hidden=!v;document.body.classList.toggle('rs',!!v);document.documentElement.style.setProperty('--bh',($('bar').offsetHeight||70)+'px');
-R.className=fin?'end':end?'run':'';$('go').textContent=fin?'עוד מנוחה':end?'ביטול':'התחל מנוחה';$('more').hidden=!end;$('more').textContent=fin?'סגירה':'עוד 30 שנ׳';$('rsay').textContent=fin?'לסט הבא!':end?'':'דקה וחצי בין סטים';gend()};
+R.className=fin?'end':end?'run':'';$('go').textContent=fin?'עוד מנוחה':end?'ביטול':'התחל מנוחה';$('more').hidden=!end;$('more').textContent=fin?'סגירה':'עוד 30 שנ׳';$('rsay').textContent=fin?'לסט הבא!':end?'':st.run?'אימון '+hm(Date.now()-st.run.t):'';$('wgo').hidden=!!(end||st.run);gend()};
 const draw=()=>{const d=D[day],g=(who?SW:ST)[st.stage],dy=dayOf(who,day),mn=dy.m,P=mn.reduce((a,m)=>a+m.g,0),lowP=who?105:130;
 $('ft').textContent='מה אוכלים ב'+(day===6?'שבת':'יום '+FULL[day]);
 $('fs').textContent=`בערך ${P} גרם חלבון ביום.`+(P<lowP?` כדי להגיע ל־${lowP}, הוסף גביע יוגורט חלבון או קופסת טונה.`:' הכמות מתאימה ליום הזה.');
@@ -541,7 +572,7 @@ const on=d.c?['quad','shin','glu','ham','calf']:d.on;
 $('dt').textContent=(day===6?'':'יום '+FULL[day]+': ')+(d.c?`הליכה של ${g[3]} דקות`:d.t);
 $('dd').textContent=d.c?'הליכה במישור ללב, לריאות ולרגליים. בלי ריצה בשלב הזה, כדי לא להעמיס על הברכיים.':d.d;
 $('figs').innerHTML=[[F,'מלפנים'],[B,'מאחור']].map(([M,n])=>`<figure>${body(M,on)}<figcaption>${n}${names(M,on)?': '+names(M,on):''}</figcaption></figure>`).join('');
-strong=!!d.e;restUI();
+strong=!!d.e;woUI();restUI();
 $('lt').textContent=d.e?'התרגילים להיום':d.c?'מהלך ההליכה':'מה עושים היום';
 $('first').hidden=!(d.e&&!st.place&&!st.stage);$('firsth').hidden=!(d.e&&st.place&&!st.stage);$('cool').hidden=!d.e;$('tread').hidden=!(d.c&&st.place);
 $('ln').textContent=d.e?(st.place?`הציוד: משקולות מתכווננות, ${who?'כיסא יציב, ':''}ספסל וקיר פנוי. `:'')+'סמן עיגול ליד כל תרגיל שסיימת. הסימון מתאפס למחרת.':d.c?`${who?2:5} דקות קלות, ${g[3]-(who?4:10)} דקות בקצב מתון, ואז ${who?2:5} דקות קלות. אפשר לחלק לשני סיבובים קצרים.`:'אם הגוף תפוס, הליכה קצרה ונינוחה או מתיחות עדינות יעזרו. אין צורך להשלים אימונים שפספסת.';
@@ -561,9 +592,9 @@ q.innerHTML=`<b class="big">${L.v} ק״ג</b><p>${a.length>1?(df?`${df<0?'ירי
 $('bwf').addEventListener('submit',e=>{e.preventDefault();const v=num($('bw').value);if(v<30||v>300){$('bwe').textContent='צריך להזין מספר בין 30 ל־300.';return}
 const t=new Date(),d=[t.getFullYear(),String(t.getMonth()+1).padStart(2,'0'),String(t.getDate()).padStart(2,'0')].join('-');st.bw=st.bw.filter(x=>x.d!==d).concat({d,v}).sort((x,y)=>x.d<y.d?-1:1);save();drawBw()});
 $('bwv').addEventListener('click',e=>{const d=e.target.dataset.del;if(!d)return;st.bw=st.bw.filter(x=>x.d!==d);save();drawBw()});
-const kgPut=n=>{const k=n.dataset.kg,v=num(n.value),d=now();st.kd=st.kd||{};let a=st.kd[k];if(!a||a.d!==d)a={d,p:st.kg[k]||0};if(v>0&&v<=500){st.kg[k]=v;st.kd[k]=a}else if(!n.value.trim()&&document.activeElement!==n){delete st.kg[k];delete st.kd[k]}else return;save();$('ks-'+n.id.slice(3)).textContent=kgS(k)};
+const kgPut=n=>{const k=n.dataset.kg,v=num(n.value),d=now();st.kd=st.kd||{};let a=st.kd[k];if(!a||a.d!==d)a={d,p:st.kg[k]||0};if(v>0&&v<=500){st.kg[k]=v;st.kd[k]=a}else if(!n.value.trim()&&document.activeElement!==n){delete st.kg[k];delete st.kd[k]}else return;save();$('ks-'+n.id.slice(3)).textContent=kgS(k);resnap()};
 $('list').addEventListener('input',e=>{if(e.target.dataset.kg)kgPut(e.target)});
-$('list').addEventListener('change',e=>{const n=e.target;if(n.dataset.kg){kgPut(n);n.value=st.kg[n.dataset.kg]||'';return}if(st.date!==now()){st.done={};st.date=now()}st.done[n.dataset.k]=n.checked;n.closest('li').classList.toggle('on',n.checked);save()});
+$('list').addEventListener('change',e=>{const n=e.target;if(n.dataset.kg){kgPut(n);n.value=st.kg[n.dataset.kg]||'';return}if(st.date!==now()){st.done={};st.date=now()}st.done[n.dataset.k]=n.checked;n.closest('li').classList.toggle('on',n.checked);save();resnap()});
 $('anim').addEventListener('click',()=>{st.still=!st.still;save();draw()});
 $('buy').addEventListener('change',e=>put('buy/'+e.target.dataset.b,e.target.checked||null));
 pick('two',i=>{st.two=i;drawBuy()});
@@ -574,7 +605,7 @@ const keep=()=>{try{localStorage.setItem('workout-names',JSON.stringify(NM.map((
 $('ren').addEventListener('click',()=>{ask(true);$('name0').focus()});$('skip').addEventListener('click',keep);
 let seen=null;try{seen=localStorage.getItem('workout-names')}catch(e){}if(!seen)ask(true);
 $('names').addEventListener('submit',e=>{e.preventDefault();NM0.forEach((n,i)=>NM[i]=$('name'+i).value.trim()||n);keep()});
-$('pair').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;load(+b.dataset.i);chosen=true;drawBuy();drawBw();go();sync();scrollTo(0,0)});
+$('pair').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;load(+b.dataset.i);sumI=null;chosen=true;drawBuy();drawBw();go();sync();scrollTo(0,0)});
 $('swap').addEventListener('click',()=>{chosen=false;go()});
 $('clr').addEventListener('click',()=>{for(const k in {...room.buy})put('buy/'+k,null);drawBuy()});
 drawBuy();
@@ -644,6 +675,10 @@ const TM=['auto','light','dark'],thUI=()=>{thSet();seg('ths',['אוטומטי','
 $('ths').addEventListener('click',e=>{const b=e.target.closest('button');if(b)thPut(TM[+b.dataset.i])});$('thb').addEventListener('click',()=>thPut(thDark()?'light':'dark'));
 const thCk=()=>{if((document.documentElement.dataset.theme==='dark')!==thDark())thUI()};setInterval(thCk,60000);document.addEventListener('visibilitychange',thCk);thUI();
 const VIEWS=['pick','today','train','food','work','shop','supp','tips'];
+document.querySelector('main[data-v="train"]').addEventListener('click',e=>{const b=e.target.closest('[data-wo]');if(!b)return;const w=b.dataset.wo;
+if((w==='del'||w==='cancel')&&b.textContent!=='בטוח? לחיצה נוספת'){b.textContent='בטוח? לחיצה נוספת';return}
+woDo(w,+b.dataset.i);if(w!=='del'){$('wo').scrollIntoView({block:'center'});const f=$('wo').querySelector('button');if(f)f.focus({preventScroll:true})}});
+$('wgo').addEventListener('click',()=>{woDo('start');$('go').focus({preventScroll:true})});
 const go=first=>{const h=location.hash.slice(1),v=!chosen?'who':VIEWS.includes(h)?h:'today';$('bar').hidden=!chosen;
 document.querySelectorAll('[data-v]').forEach(q=>q.hidden=!q.dataset.v.split(' ').includes(v));document.querySelectorAll('[data-w]').forEach(q=>q.hidden=+q.dataset.w!==who);
 document.querySelectorAll('#bar a').forEach(a=>a.hash==='#'+(v==='pick'?'food':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
