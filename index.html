@@ -89,8 +89,12 @@ ol{list-style:none;margin:0;padding:0}
 #list a{color:inherit;display:inline-block;padding:8px 0;font-weight:500}
 #first,#firsth,#tread{background:var(--day);color:var(--dink);border-radius:10px;padding:18px;margin-bottom:22px}#first p,#firsth p,#tread p{margin-top:8px}#cool{border-top:1px solid color-mix(in srgb,var(--ink) 20%,transparent);padding-top:16px}
 .on h3{text-decoration:line-through}
-.rest{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;background:var(--soft);border-radius:10px;padding:14px 18px;margin-top:20px}
-.rest button{background:var(--track);color:#fff;border-radius:8px;padding:0 18px}#clock{font:400 30px "Secular One",Arial;min-width:3em;direction:ltr;text-align:center}
+#rest{position:fixed;inset:auto 0 var(--bh,70px);z-index:5;display:flex;align-items:center;gap:10px;background:var(--card);color:var(--dink);border-top:3px solid var(--track);padding:8px 16px;box-sizing:border-box;min-height:66px}#rest[hidden],#rest [hidden]{display:none}
+#rest button{background:var(--track);color:#fff;border-radius:8px;padding:0 14px;height:48px;white-space:nowrap;flex:none}#rest #more{background:var(--tint);color:var(--tinti)}#clock{font:400 32px "Secular One",Arial;min-width:2.4em;direction:ltr;text-align:center}#rsay{font-weight:700;line-height:1.25}
+#rest.run{background:light-dark(#fbe0d6,#5a2a1f)}#rest.end{background:var(--sun);color:#2a100b}
+@media (prefers-reduced-motion:no-preference){#rest.end{animation:rb .5s 8 alternate}@keyframes rb{to{background:#fff}}}
+body.rs{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}html{scroll-padding-bottom:160px}
+.kgs{display:block;font-size:14px;margin:-2px 0 8px;min-height:1.4em}
 @media(min-width:860px){#list{grid-template-columns:1fr 1fr}}
 </style>
 <main class="band" data-v="train"><div class="ctl"><div><b>איפה אתה מתאמן?</b><div class="seg" id="place"></div></div><div><b>באיזה שבוע אתה?</b><div class="seg" id="stage"></div></div></div>
@@ -111,7 +115,6 @@ ol{list-style:none;margin:0;padding:0}
 <button id="anim"></button>
 <ol id="list"></ol>
 <p id="cool" hidden><b>לסיום:</b> 3 דקות הליכה איטית, עד שהנשימה נרגעת.<span data-w="1"><br><b>רצפת אגן, דקה בישיבה:</b> כווצי כאילו את עוצרת שתן, החזיקי 5 שניות והרפי 5 שניות, 8 פעמים. נשמי כרגיל. אם זה כואב, דלגי ודברי עם פיזיותרפיסטית של רצפת האגן.</span></p>
-<div class="rest" id="rest"><span id="clock">1:30</span><button id="go">התחל מנוחה</button><span>מנוחה של דקה וחצי בין סט לסט</span></div>
 </main>
 <style>
 #meals{display:grid;gap:18px;margin:20px 0}#meals li{background:var(--card);border-radius:14px;padding:12px 14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-content:start}
@@ -175,7 +178,7 @@ ol{list-style:none;margin:0;padding:0}
 <div><span class="pic" data-s="cal"></span><h3>פספסת יום?</h3><p>פשוט תמשיך לאימון הבא. השאר לפחות יום אחד בין שני אימוני כוח.</p></div>
 </div></section>
 <section class="band stop" data-v="train tips"><h2>לפני שמתחילים</h2><p>אם לא התאמנת תקופה ארוכה, כדאי לקבוע בדיקה אצל רופא המשפחה לפני האימון הראשון. זה חשוב במיוחד אם יש לך לחץ דם גבוה, סוכרת, בעיית לב, כאבים במפרקים או תרופות קבועות.</p><p data-w="1"><b>היריון:</b> אם את בהיריון, מתכננת היריון, מניקה או אחרי לידה, דברי עם רופא לפני שמתחילים את האימונים, את התפריט או תוספים.</p><p><b>עצור מיד</b> אם מופיעים כאב או לחץ בחזה, סחרחורת, או קוצר נשימה חריג. אם זה לא חולף תוך כמה דקות, או שאתה מרגיש שאתה עומד להתעלף, התקשר למד״א, 101. בכאב חזק בחזה מתקשרים מיד.</p></section>
-<nav id="bar" aria-label="ניווט"><a href="#today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11L12 4L21 11M6 9V20H18V9"/></svg>היום</a><a href="#train"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V15M6 6V18M18 6V18M21 9V15M6 12H18"/></svg>אימון</a><a href="#food"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12H21A9 9 0 0 1 3 12ZM8 8C6 6 10 5 8 3M14 8C12 6 16 5 14 3"/></svg>תפריט</a><a href="#shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4H6L8.5 15H18.5L21 7H7M10 19.5V20M17 19.5V20"/></svg>קניות</a><a href="#work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8H21V20H3ZM9 8V5H15V8M3 13H21"/></svg>עבודה</a></nav>
+<div id="rest" role="group" aria-label="שעון מנוחה" hidden><span id="clock">1:30</span><button id="go">התחל מנוחה</button><button id="more" hidden>עוד 30 שנ׳</button><span id="rsay" role="status"></span></div><nav id="bar" aria-label="ניווט"><a href="#today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11L12 4L21 11M6 9V20H18V9"/></svg>היום</a><a href="#train"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V15M6 6V18M18 6V18M21 9V15M6 12H18"/></svg>אימון</a><a href="#food"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12H21A9 9 0 0 1 3 12ZM8 8C6 6 10 5 8 3M14 8C12 6 16 5 14 3"/></svg>תפריט</a><a href="#shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4H6L8.5 15H18.5L21 7H7M10 19.5V20M17 19.5V20"/></svg>קניות</a><a href="#work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8H21V20H3ZM9 8V5H15V8M3 13H21"/></svg>עבודה</a></nav>
 <script>{
 const $=i=>document.getElementById(i);
 let who=0;
@@ -521,6 +524,9 @@ if(!org.has(n)){if(!who)continue;org.set(n,n.data)}let t=org.get(n);if(who){for(
 const drawBuy=()=>{seg('two',['רק לי','לשנינו'],st.two?1:0);const {s,bags}=need(st.two?[0,1]:[who]),tick=(k,n,q)=>`<label><input type="checkbox" id="b-${k}" data-b="${k}" ${room.buy[k]?'checked':''}><span>${n}</span><b>${q}</b></label>`;
 const FXD={'*lem':['לימון, שום ובצל','לפי הטעם'],'*spi':['תבלינים','לפי הטעם'],'*cre':['קריאטין מונוהידרט',st.two?'3 עד 5 גרם ביום לכל אחד':'3 עד 5 גרם ביום']};
 $('buy').innerHTML=GR.map(([t,p,ks])=>{const L=ks.map(k=>{if(k[0]==='*')return tick(k.slice(1),...FXD[k]);if(!s[k])return '';if(bags[k])return tick(k,NU[k][2],Object.entries(bags[k]).map(([g,q])=>cnt(Math.ceil(q/g),'שקית','שקיות','אחת')+' של '+g+' גרם').join(', '));return tick(k,NU[k][2],qty(k,s[k]))}).join('');return L?`<div><span class="pic">${scene(p)}</span><h3>${t}</h3>${L}</div>`:''}).join('');gend()};
+let end=0,tm=0,fin=false,strong=false;
+const restUI=()=>{const v=(location.hash==='#train'&&strong||end)&&chosen,R=$('rest');R.hidden=!v;document.body.classList.toggle('rs',!!v);document.documentElement.style.setProperty('--bh',($('bar').offsetHeight||70)+'px');
+R.className=fin?'end':end?'run':'';$('go').textContent=fin?'עוד מנוחה':end?'ביטול':'התחל מנוחה';$('more').hidden=!end;$('more').textContent=fin?'סגירה':'עוד 30 שנ׳';$('rsay').textContent=fin?'לסט הבא!':end?'':'דקה וחצי בין סטים';gend()};
 const draw=()=>{const d=D[day],g=(who?SW:ST)[st.stage],dy=dayOf(who,day),mn=dy.m,P=mn.reduce((a,m)=>a+m.g,0),lowP=who?105:130;
 $('ft').textContent='מה אוכלים ב'+(day===6?'שבת':'יום '+FULL[day]);
 $('fs').textContent=`בערך ${P} גרם חלבון ביום.`+(P<lowP?` כדי להגיע ל־${lowP}, הוסף גביע יוגורט חלבון או קופסת טונה.`:' הכמות מתאימה ליום הזה.');
@@ -535,16 +541,17 @@ const on=d.c?['quad','shin','glu','ham','calf']:d.on;
 $('dt').textContent=(day===6?'':'יום '+FULL[day]+': ')+(d.c?`הליכה של ${g[3]} דקות`:d.t);
 $('dd').textContent=d.c?'הליכה במישור ללב, לריאות ולרגליים. בלי ריצה בשלב הזה, כדי לא להעמיס על הברכיים.':d.d;
 $('figs').innerHTML=[[F,'מלפנים'],[B,'מאחור']].map(([M,n])=>`<figure>${body(M,on)}<figcaption>${n}${names(M,on)?': '+names(M,on):''}</figcaption></figure>`).join('');
-$('rest').hidden=!d.e;$('rest').style.display=d.e?'':'none';
+strong=!!d.e;restUI();
 $('lt').textContent=d.e?'התרגילים להיום':d.c?'מהלך ההליכה':'מה עושים היום';
 $('first').hidden=!(d.e&&!st.place&&!st.stage);$('firsth').hidden=!(d.e&&st.place&&!st.stage);$('cool').hidden=!d.e;$('tread').hidden=!(d.c&&st.place);
 $('ln').textContent=d.e?(st.place?`הציוד: משקולות מתכווננות, ${who?'כיסא יציב, ':''}ספסל וקיר פנוי. `:'')+'סמן עיגול ליד כל תרגיל שסיימת. הסימון מתאפס למחרת.':d.c?`${who?2:5} דקות קלות, ${g[3]-(who?4:10)} דקות בקצב מתון, ואז ${who?2:5} דקות קלות. אפשר לחלק לשני סיבובים קצרים.`:'אם הגוף תפוס, הליכה קצרה ונינוחה או מתיחות עדינות יעזרו. אין צורך להשלים אימונים שפספסת.';
 $('list').innerHTML=((st.place&&d.eh)||d.e||[]).map((k,n)=>{const x=E[k],o=who&&EW[k];let v=x[1+st.place];if(o)v=[v[0],o[2]||v[1],o[st.place]];const m=st.place&&x[3]||x[0],id=day+k,M=F[m[0]]?F:B;
 const r=`${g[1]} סטים, ${g[2]} חזרות`;
-return `<li class="${st.done[id]?'on':''}">${body(M,m)}<div><h3>${n+1}. ${v[0]}</h3><strong>${r}</strong>${v[2]?`<p><b>להתחלה: ${v[2]}</b></p>`:''}<p>${v[1]}</p>${v[2]==='בלי משקל'&&!['sumo','squat'].includes(k)?'':`<label class="kg">המשקל שלי <input inputmode="decimal" maxlength="5" id="kg-${k}" data-kg="${k+st.place}" value="${+st.kg[k+st.place]||''}"> ק״ג</label>`}<p class="m">${m.map(q=>N[q]).join(', ')}</p>${`<a href="https://www.google.com/search?udm=2&q=${encodeURIComponent((st.place?HQ:Q)[k])}" target="_blank" rel="noopener">צילומים של התרגיל</a>`}</div><input type="checkbox" id="c${id}" data-k="${id}" aria-label="סיימתי: ${v[0]}" ${st.done[id]?'checked':''}>${move(k)}</li>`}).join('')||(d.c?`<li>${move('walk')}</li>`:'');
+return `<li class="${st.done[id]?'on':''}">${body(M,m)}<div><h3>${n+1}. ${v[0]}</h3><strong>${r}</strong>${v[2]?`<p><b>להתחלה: ${v[2]}</b></p>`:''}<p>${v[1]}</p>${v[2]==='בלי משקל'&&!['sumo','squat'].includes(k)?'':`<label class="kg">המשקל שלי <input inputmode="decimal" maxlength="5" id="kg-${k}" data-kg="${k+st.place}" value="${+st.kg[k+st.place]||''}"> ק״ג</label><span class="kgs" id="ks-${k}">${kgS(k+st.place)}</span>`}<p class="m">${m.map(q=>N[q]).join(', ')}</p>${`<a href="https://www.google.com/search?udm=2&q=${encodeURIComponent((st.place?HQ:Q)[k])}" target="_blank" rel="noopener">צילומים של התרגיל</a>`}</div><input type="checkbox" id="c${id}" data-k="${id}" aria-label="סיימתי: ${v[0]}" ${st.done[id]?'checked':''}>${move(k)}</li>`}).join('')||(d.c?`<li>${move('walk')}</li>`:'');
 $('anim').hidden=!d.e&&!d.c;$('anim').textContent=st.still?'הפעל אנימציה':'עצור אנימציה';$('ttl').textContent=NM[who]===NM0[who]?['התוכנית שלו','התוכנית שלה'][who]:'התוכנית של '+NM[who];gend()};
 const pick=(id,f)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;f(i);save();draw();$(id).children[i].focus()});
 document.querySelectorAll('.days').forEach(q=>q.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;day=+b.dataset.i;draw();if(location.hash==='#work')drawWk();q.children[day].focus()}));pick('place',i=>st.place=i);pick('stage',i=>st.stage=i);
+const kgS=k=>{const a=(st.kd||{})[k],v=st.kg[k];if(!v)return '';const f=x=>x.split('-').slice(1).reverse().join('.');return (a?`נשמר ב־${f(a.d)}`:'נשמר')+(a&&a.p&&a.p!==v?`. קודם: ${a.p} ק״ג`:'')};
 const num=t=>{const v=parseFloat(String(t).trim().replace(',','.'));return Number.isFinite(v)?Math.round(v*10)/10:0};
 const drawBw=()=>{const a=st.bw,q=$('bwv');$('bw').value='';$('bwe').textContent='';if(!a.length){q.innerHTML='<p>עוד אין שקילות. מספיק להישקל פעם בשבוע, בבוקר ובאותו יום.</p>';return}
 const L=a[a.length-1],df=Math.round((L.v-a[0].v)*10)/10,dt=d=>d.split('-').reverse().map(Number).join('.');
@@ -554,7 +561,9 @@ q.innerHTML=`<b class="big">${L.v} ק״ג</b><p>${a.length>1?(df?`${df<0?'ירי
 $('bwf').addEventListener('submit',e=>{e.preventDefault();const v=num($('bw').value);if(v<30||v>300){$('bwe').textContent='צריך להזין מספר בין 30 ל־300.';return}
 const t=new Date(),d=[t.getFullYear(),String(t.getMonth()+1).padStart(2,'0'),String(t.getDate()).padStart(2,'0')].join('-');st.bw=st.bw.filter(x=>x.d!==d).concat({d,v}).sort((x,y)=>x.d<y.d?-1:1);save();drawBw()});
 $('bwv').addEventListener('click',e=>{const d=e.target.dataset.del;if(!d)return;st.bw=st.bw.filter(x=>x.d!==d);save();drawBw()});
-$('list').addEventListener('change',e=>{const n=e.target;if(n.dataset.kg){const v=num(n.value);if(v>0&&v<=500)st.kg[n.dataset.kg]=v;else delete st.kg[n.dataset.kg];n.value=st.kg[n.dataset.kg]||'';save();return}if(st.date!==now()){st.done={};st.date=now()}st.done[n.dataset.k]=n.checked;n.closest('li').classList.toggle('on',n.checked);save()});
+const kgPut=n=>{const k=n.dataset.kg,v=num(n.value),d=now();st.kd=st.kd||{};let a=st.kd[k];if(!a||a.d!==d)a={d,p:st.kg[k]||0};if(v>0&&v<=500){st.kg[k]=v;st.kd[k]=a}else if(!n.value.trim()&&document.activeElement!==n){delete st.kg[k];delete st.kd[k]}else return;save();$('ks-'+n.id.slice(3)).textContent=kgS(k)};
+$('list').addEventListener('input',e=>{if(e.target.dataset.kg)kgPut(e.target)});
+$('list').addEventListener('change',e=>{const n=e.target;if(n.dataset.kg){kgPut(n);n.value=st.kg[n.dataset.kg]||'';return}if(st.date!==now()){st.done={};st.date=now()}st.done[n.dataset.k]=n.checked;n.closest('li').classList.toggle('on',n.checked);save()});
 $('anim').addEventListener('click',()=>{st.still=!st.still;save();draw()});
 $('buy').addEventListener('change',e=>put('buy/'+e.target.dataset.b,e.target.checked||null));
 pick('two',i=>{st.two=i;drawBuy()});
@@ -569,9 +578,20 @@ $('pair').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 $('swap').addEventListener('click',()=>{chosen=false;go()});
 $('clr').addEventListener('click',()=>{for(const k in {...room.buy})put('buy/'+k,null);drawBuy()});
 drawBuy();
-let end=0,tm;const show=s=>$('clock').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
-$('go').addEventListener('click',()=>{clearInterval(tm);if(end){end=0;show(90);$('go').textContent='התחל מנוחה';gend();return}
-end=Date.now()+90000;$('go').textContent='איפוס';tm=setInterval(()=>{const s=Math.max(0,Math.ceil((end-Date.now())/1000));show(s);if(!s){clearInterval(tm);end=0;$('go').textContent='מנוחה נוספת'}},250)});
+const show=s=>$('clock').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+let ac=null,nod=[],wl=null;
+const ph=(f,...a)=>{try{if(!window.Phone)return false;window.Phone[f](...a);return true}catch(e){return false}};
+const hush=()=>{nod.forEach(o=>{try{o.stop()}catch(e){}});nod=[]};
+// הצפצופים נקבעים מראש, כדי שיישמעו בזמן גם אם הדף עמוס
+const ring=ms=>{hush();try{const A=window.AudioContext||window.webkitAudioContext;ac=ac||new A();if(ac.state!=='running')ac.resume();const t0=ac.currentTime+ms/1000;
+for(let b=0;b<4;b++)[880,880,1319].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=t0+b*1+i*.2,l=i===2?.34:.13;o.type='square';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.35,t+.01);g.gain.setValueAtTime(.35,t+l-.03);g.gain.linearRampToValueAtTime(0,t+l);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+l+.02);nod.push(o)})}catch(e){}};
+const awake=async on=>{try{if(on&&!wl)wl=await navigator.wakeLock.request('screen');else if(!on&&wl){const w=wl;wl=null;await w.release()}}catch(e){wl=null}};
+const rst0=()=>{clearInterval(tm);if(!fin||nod.length===0)ph('cancel');end=0;fin=false;awake(false);show(90);restUI()};
+const tk=()=>{const s=Math.max(0,Math.ceil((end-Date.now())/1000));show(s);if(s||fin)return;clearInterval(tm);fin=true;awake(false);if(!ph('done'))try{navigator.vibrate&&navigator.vibrate([500,200,500,200,900])}catch(e){}restUI();const e0=end;setTimeout(()=>{if(fin&&end===e0)rst0()},20000)};
+const run=ms=>{clearInterval(tm);fin=false;end=Date.now()+ms;ring(ms);ph('rest',Math.round(ms));awake(true);tm=setInterval(tk,200);tk();restUI()};
+$('go').addEventListener('click',()=>{if(end&&!fin){hush();rst0()}else run(90000)});
+$('more').addEventListener('click',()=>{if(end&&!fin)run(end-Date.now()+30000);else{hush();rst0()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&end&&!fin){awake(true);tk();if(!fin)ring(end-Date.now())}});
 document.querySelectorAll('[data-s]').forEach(q=>q.innerHTML=scene(q.dataset.s));
 let steps=[0,1,2,3],at1=0,from='food',mk='',cs=null;
 const QS={'בוקר':'מה בא לך לבוקר?','צהריים':'מה בא לך לצהריים?','סביב האימון':'מה בא לך לשתות לפני האימון?','ביניים':'מה בא לך לנשנש?','ערב':'מה בא לך לערב?'};
